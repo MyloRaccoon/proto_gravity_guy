@@ -1,63 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://d4anbopymclja"]
+[gd_scene load_steps=3 format=3 uid="uid://d4anbopymclja"]
 
-[ext_resource type="Texture2D" uid="uid://c2gkcguusw2ga" path="res://icon.svg" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://b33rebn7pdwx1" path="res://player.tscn" id="2_0xm2m"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
-size = Vector2(1271.5, 122)
+[ext_resource type="PackedScene" uid="uid://cuy73oxuq3jaq" path="res://level.tscn" id="2_h2yge"]
 
 [node name="Main" type="Node2D"]
 
 [node name="Player" parent="." instance=ExtResource("2_0xm2m")]
-position = Vector2(369, 256)
+position = Vector2(50, 12)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
-position = Vector2(590, 508)
-scale = Vector2(9.90625, 1)
-texture = ExtResource("1_ig7tw")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(589.25, 503)
-shape = SubResource("RectangleShape2D_0xm2m")
-
-[node name="StaticBody2D2" type="StaticBody2D" parent="."]
-position = Vector2(1885, -597)
-rotation = 1.5708
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2"]
-modulate = Color(0, 0, 1, 1)
-position = Vector2(590, 508)
-scale = Vector2(9.90625, 1)
-texture = ExtResource("1_ig7tw")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
-position = Vector2(589.25, 503)
-shape = SubResource("RectangleShape2D_0xm2m")
-
-[node name="StaticBody2D3" type="StaticBody2D" parent="."]
-position = Vector2(21, -969)
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3"]
-position = Vector2(590, 508)
-scale = Vector2(9.90625, 1)
-texture = ExtResource("1_ig7tw")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
-position = Vector2(589.25, 503)
-shape = SubResource("RectangleShape2D_0xm2m")
-
-[node name="StaticBody2D4" type="StaticBody2D" parent="."]
-position = Vector2(278, -613)
-rotation = 1.5708
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D4"]
-modulate = Color(0, 0, 1, 1)
-position = Vector2(590, 508)
-scale = Vector2(9.90625, 1)
-texture = ExtResource("1_ig7tw")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
-position = Vector2(589.25, 503)
-shape = SubResource("RectangleShape2D_0xm2m")
+[node name="Level" parent="." instance=ExtResource("2_h2yge")]

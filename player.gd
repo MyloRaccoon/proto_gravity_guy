@@ -2,9 +2,10 @@ extends CharacterBody2D
 
 @onready var sprite = $Sprite2D
 
-const SPEED = 800
-const GRAVITY = 100
-const JUMP_SPEED = 1800
+const SPEED = 100
+const GRAVITY = 20
+const JUMP_SPEED = 280
+const MAX_VELOCITY = 500
 
 enum GravityDir {S, E, N, W}
 
@@ -15,6 +16,8 @@ var can_switch = true
 var rot_goal = 0
 
 func _physics_process(delta: float) -> void:
+	
+	print(velocity)
 	
 	if can_switch:
 		sprite.modulate = Color8(255, 255, 255)
@@ -38,12 +41,24 @@ func _physics_process(delta: float) -> void:
 		jump()
 	
 	move()
-
+	
+	clamp_velocity()
+	
 	move_and_slide()
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept") and can_switch:
 		switch_dir()
+
+func clamp_velocity():
+	if velocity.x > MAX_VELOCITY:
+		velocity.x = MAX_VELOCITY
+	if velocity.x < -MAX_VELOCITY:
+		velocity.x = -MAX_VELOCITY
+	if velocity.y > MAX_VELOCITY:
+		velocity.y = MAX_VELOCITY
+	if velocity.y < -MAX_VELOCITY:
+		velocity.y = -MAX_VELOCITY
 
 func switch_dir():
 	switching = true
