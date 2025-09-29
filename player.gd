@@ -16,9 +16,7 @@ var can_switch = true
 var rot_goal = 0
 
 func _physics_process(delta: float) -> void:
-	
-	print(velocity)
-	
+		
 	if can_switch:
 		sprite.modulate = Color8(255, 255, 255)
 	else:
