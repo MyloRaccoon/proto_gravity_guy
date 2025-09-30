@@ -1,9 +1,18 @@
-[gd_scene load_steps=3 format=3 uid="uid://d4anbopymclja"]
+[gd_scene load_steps=4 format=3 uid="uid://d4anbopymclja"]
 
+[ext_resource type="Texture2D" uid="uid://bhooh2qey8gkp" path="res://assets/BG.png" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://b33rebn7pdwx1" path="res://player.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://cuy73oxuq3jaq" path="res://level.tscn" id="2_h2yge"]
 
 [node name="Main" type="Node2D"]
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+scroll_offset = Vector2(-1, 0)
+repeat_size = Vector2(1080, 720)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D"]
+texture = ExtResource("1_h2yge")
 
 [node name="Player" parent="." instance=ExtResource("2_0xm2m")]
 position = Vector2(50, 12)
