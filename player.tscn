@@ -30,7 +30,6 @@ shape = SubResource("CircleShape2D_onrkg")
 
 [node name="Body" type="Sprite2D" parent="sprite"]
 position = Vector2(0, -11.5)
-scale = Vector2(0.75, 1.5)
 texture = ExtResource("3_hqtel")
 script = ExtResource("4_2hs0m")
 

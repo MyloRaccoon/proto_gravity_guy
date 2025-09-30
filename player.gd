@@ -11,7 +11,7 @@ const JUMP_SPEED = 1000
 const MAX_VELOCITY = 2600
 const MAX_JUMP_FRAME = 20
 
-enum GravityDir {S, E, N, W}
+const GravityDir = Global.GravityDir
 
 @export var gravity_dir: GravityDir
 
@@ -85,15 +85,6 @@ func _process(_delta: float) -> void:
 	spr_rleg.falling = is_falling()
 	spr_lleg.walking = walking != 0
 	spr_rleg.walking = walking != 0
-	
-	match gravity_dir:
-		GravityDir["S"]: spr_body.scale.y = velocity.y / 1000
-		GravityDir["E"]: spr_body.scale.y = velocity.x / 1000
-		GravityDir["N"]: spr_body.scale.y = velocity.y / 1000
-		GravityDir["W"]: spr_body.scale.y = velocity.x / 1000
-	
-	if spr_body.scale.x <= 0.75:
-		spr_body.scale.x = 0.75
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept") and can_switch:
