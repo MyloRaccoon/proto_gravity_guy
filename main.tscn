@@ -15,6 +15,6 @@ repeat_times = 5
 texture = ExtResource("1_h2yge")
 
 [node name="Player" parent="." instance=ExtResource("2_0xm2m")]
-position = Vector2(50, 12)
+position = Vector2(-1, 0)
 
 [node name="Level" parent="." instance=ExtResource("2_h2yge")]

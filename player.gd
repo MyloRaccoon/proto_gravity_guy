@@ -1,6 +1,9 @@
 extends CharacterBody2D
 
-@onready var sprite = $Sprite2D
+@onready var sprite = $sprite
+@onready var spr_body = $sprite/Body
+@onready var spr_rleg = $sprite/R_Leg
+@onready var spr_lleg = $sprite/L_Leg
 
 const SPEED = 1000
 const GRAVITY = 50
@@ -17,6 +20,7 @@ var can_switch = true
 var rot_goal = 0
 var jump_frame = 0
 var jumping = false
+var walking = 0
 
 func _physics_process(_delta: float) -> void:
 		
@@ -53,6 +57,43 @@ func _physics_process(_delta: float) -> void:
 	clamp_velocity()
 	
 	move_and_slide()
+
+func _process(_delta: float) -> void:
+	if walking == 1:
+		spr_body.flip_h = false
+		spr_lleg.flip_h = false
+		spr_rleg.flip_h = false
+		spr_rleg.walk_init_rot = -60
+		spr_lleg.walk_init_rot = 60
+		spr_rleg.jump_rot = 0
+		spr_lleg.jump_rot = 135
+		spr_rleg.walk_speed = 10
+		spr_lleg.walk_speed = 10
+	elif walking == -1:
+		spr_body.flip_h = true
+		spr_lleg.flip_h = true
+		spr_rleg.flip_h = true
+		spr_rleg.walk_init_rot = 60
+		spr_lleg.walk_init_rot = -60
+		spr_rleg.jump_rot = 35
+		spr_lleg.jump_rot = 180
+		spr_rleg.walk_speed = -10
+		spr_lleg.walk_speed = -10
+	spr_lleg.jumping = (not is_on_floor()) and (not is_falling())
+	spr_rleg.jumping = (not is_on_floor()) and (not is_falling())
+	spr_lleg.falling = is_falling()
+	spr_rleg.falling = is_falling()
+	spr_lleg.walking = walking != 0
+	spr_rleg.walking = walking != 0
+	
+	match gravity_dir:
+		GravityDir["S"]: spr_body.scale.y = velocity.y / 1000
+		GravityDir["E"]: spr_body.scale.y = velocity.x / 1000
+		GravityDir["N"]: spr_body.scale.y = velocity.y / 1000
+		GravityDir["W"]: spr_body.scale.y = velocity.x / 1000
+	
+	if spr_body.scale.x <= 0.75:
+		spr_body.scale.x = 0.75
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept") and can_switch:
@@ -110,8 +151,16 @@ func apply_jump():
 		GravityDir["W"]: velocity.x = JUMP_SPEED
 
 func move():
+	walking = Input.get_axis("ui_left", "ui_right")
 	match gravity_dir:
 		GravityDir["S"]: velocity.x = Input.get_axis("ui_left", "ui_right") * SPEED
 		GravityDir["E"]: velocity.y = Input.get_axis("ui_right", "ui_left") * SPEED
 		GravityDir["N"]: velocity.x = Input.get_axis("ui_right", "ui_left") * SPEED
 		GravityDir["W"]: velocity.y = Input.get_axis("ui_left", "ui_right") * SPEED
+
+func is_falling():
+	match gravity_dir:
+		GravityDir["S"]: return velocity.y > 0
+		GravityDir["E"]: return velocity.x > 0
+		GravityDir["N"]: return velocity.y < 0
+		GravityDir["W"]: return velocity.x < 0
