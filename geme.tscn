@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://be1t6yi58mo4u"]
+
+[ext_resource type="Script" uid="uid://cpldpg77qxrd5" path="res://geme.gd" id="1_rehtx"]
+[ext_resource type="Texture2D" uid="uid://dilfk0asaevfl" path="res://assets/GEME.png" id="2_pupt6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xcc54"]
+size = Vector2(67.882256, 67.882256)
+
+[node name="Geme" type="Area2D"]
+script = ExtResource("1_rehtx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_xcc54")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_pupt6")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

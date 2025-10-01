@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name Player
 
 @onready var sprite = $sprite
 @onready var spr_body = $sprite/Body
@@ -12,8 +13,10 @@ const MAX_VELOCITY = 2600
 const MAX_JUMP_FRAME = 20
 
 const GravityDir = Global.GravityDir
+const SwitchDir = Global.SwitchDir
 
 @export var gravity_dir: GravityDir
+@export var switch_dir: SwitchDir
 
 var switching = false
 var can_switch = true
@@ -21,27 +24,31 @@ var rot_goal = 0
 var jump_frame = 0
 var jumping = false
 var walking = 0
+var in_brume = false
 
 func _physics_process(_delta: float) -> void:
-		
-	if can_switch:
-		sprite.modulate = Color8(255, 255, 255)
-	else:
-		sprite.modulate = Color8(0, 255, 0)
 	
 	if switching:
 		jumping = false
 		velocity = Vector2.ZERO
-		rotation_degrees -= 5
-		if rotation_degrees <= rot_goal:
-			rotation_degrees = rot_goal
-			switching = false
+		match switch_dir:
+			SwitchDir["LEFT"]: 
+				rotation_degrees -= 5
+				if rotation_degrees <= rot_goal:
+					rotation_degrees = rot_goal
+					switching = false
+			SwitchDir["RIGHT"]: 
+				rotation_degrees += 5
+				if rotation_degrees >= rot_goal:
+					rotation_degrees = rot_goal
+					switching = false
+			
 		
 	
 	if not is_on_floor():
 		apply_gravity()
 	
-	if is_on_floor() and not switching:
+	if is_on_floor() and not switching and not in_brume:
 		can_switch = true
 	
 	if not switching:
@@ -59,6 +66,10 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func _process(_delta: float) -> void:
+	if can_switch:
+		sprite.modulate = Color8(255, 255, 255)
+	else:
+		sprite.modulate = Color8(255, 140, 255)
 	if walking == 1:
 		spr_body.flip_h = false
 		spr_lleg.flip_h = false
@@ -88,7 +99,7 @@ func _process(_delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept") and can_switch:
-		switch_dir()
+		switch_gravity()
 	if event.is_action_pressed("ui_up") and is_on_floor() and not switching:
 		jump()
 
@@ -102,10 +113,12 @@ func clamp_velocity():
 	if velocity.y < -MAX_VELOCITY:
 		velocity.y = -MAX_VELOCITY
 
-func switch_dir():
+func switch_gravity():
 	switching = true
 	can_switch = false
-	rot_goal -= 90
+	match switch_dir:
+		SwitchDir["LEFT"]: rot_goal -= 90
+		SwitchDir["RIGHT"]: rot_goal += 90
 	match gravity_dir:
 		GravityDir["S"]: 
 			gravity_dir = GravityDir["E"] as GravityDir

@@ -27,6 +27,7 @@ texture = ExtResource("2_onrkg")
 shape = SubResource("CircleShape2D_onrkg")
 
 [node name="sprite" type="Node2D" parent="."]
+modulate = Color(1, 0.54901963, 1, 1)
 
 [node name="Body" type="Sprite2D" parent="sprite"]
 position = Vector2(0, -11.5)
