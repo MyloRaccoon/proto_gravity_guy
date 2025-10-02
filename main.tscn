@@ -14,8 +14,8 @@ repeat_times = 5
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D"]
 texture = ExtResource("1_h2yge")
 
+[node name="Level" parent="." instance=ExtResource("2_h2yge")]
+
 [node name="Player" parent="." instance=ExtResource("2_0xm2m")]
 position = Vector2(-1, 0)
 switch_dir = 1
-
-[node name="Level" parent="." instance=ExtResource("2_h2yge")]

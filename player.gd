@@ -48,9 +48,9 @@ func _physics_process(_delta: float) -> void:
 	if not is_on_floor():
 		apply_gravity()
 	
-	if is_on_floor() and not switching and not in_brume:
+	if is_on_floor() and (not switching) and (not in_brume):
 		can_switch = true
-	
+		
 	if not switching:
 		if jumping:
 			if Input.is_action_pressed("ui_up") and jump_frame < MAX_JUMP_FRAME:
@@ -66,10 +66,8 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func _process(_delta: float) -> void:
-	if can_switch:
-		sprite.modulate = Color8(255, 255, 255)
-	else:
-		sprite.modulate = Color8(255, 140, 255)
+	sprite.modulate = Color8(255, 255, 255) if can_switch else Color8(255, 140, 255)
+	spr_body.flip_v = switch_dir == SwitchDir['LEFT']
 	if walking == 1:
 		spr_body.flip_h = false
 		spr_lleg.flip_h = false
@@ -117,23 +115,26 @@ func switch_gravity():
 	switching = true
 	can_switch = false
 	match switch_dir:
-		SwitchDir["LEFT"]: rot_goal -= 90
-		SwitchDir["RIGHT"]: rot_goal += 90
-	match gravity_dir:
-		GravityDir["S"]: 
-			gravity_dir = GravityDir["E"] as GravityDir
-			up_direction = Vector2.LEFT
-		GravityDir["E"]: 
-			gravity_dir = GravityDir["N"] as GravityDir
-			up_direction = Vector2.DOWN
-		GravityDir["N"]:
-			gravity_dir = GravityDir["W"] as GravityDir
-			up_direction = Vector2.RIGHT
-		GravityDir["W"]:
-			gravity_dir = GravityDir["S"] as GravityDir
-			up_direction = Vector2.UP
-	if rot_goal == -270:
-		rot_goal = 90
+		SwitchDir["LEFT"]: 
+			rot_goal += 90
+			var change_chart = {
+				GravityDir['S']: GravityDir['W'],
+				GravityDir['W']: GravityDir['N'],
+				GravityDir['N']: GravityDir['E'],
+				GravityDir['E']: GravityDir['S']
+			}
+			gravity_dir = change_chart[gravity_dir]
+			up_direction = up_direction.rotated(+90).round()
+		SwitchDir["RIGHT"]: 
+			rot_goal -= 90
+			var change_chart = {
+				GravityDir['S']: GravityDir['E'],
+				GravityDir['E']: GravityDir['N'],
+				GravityDir['N']: GravityDir['W'],
+				GravityDir['W']: GravityDir['S']
+			}
+			gravity_dir = change_chart[gravity_dir]
+			up_direction = up_direction.rotated(-90).round()
 
 func apply_gravity():
 	match gravity_dir:

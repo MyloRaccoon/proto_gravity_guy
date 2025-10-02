@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://dm841u0lygjjm"]
+
+[ext_resource type="Script" uid="uid://ds0t17n3484dq" path="res://lever.gd" id="1_1btnt"]
+[ext_resource type="Texture2D" uid="uid://ctrusk1vf088m" path="res://assets/LEVERBAR.png" id="2_7uavd"]
+[ext_resource type="Texture2D" uid="uid://b0vhwdgc1t54y" path="res://assets/LEVERBASE.png" id="3_soi7j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7uavd"]
+size = Vector2(80, 104)
+
+[node name="Lever" type="Area2D"]
+script = ExtResource("1_1btnt")
+
+[node name="bar" type="Sprite2D" parent="."]
+position = Vector2(-40, -39)
+texture = ExtResource("2_7uavd")
+
+[node name="base" type="Sprite2D" parent="."]
+texture = ExtResource("3_soi7j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -39)
+shape = SubResource("RectangleShape2D_7uavd")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
