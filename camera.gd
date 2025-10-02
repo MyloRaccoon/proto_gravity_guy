@@ -8,9 +8,9 @@ var wanted_pos
 func _process(delta: float) -> void:
 	var velocity = player.velocity.normalized()
 	match player.gravity_dir:
-		Global.GravityDir['S']: wanted_pos = velocity.rotated(0).round() * distance
-		Global.GravityDir['E']: wanted_pos = velocity.rotated(90).round() * distance
-		Global.GravityDir['N']: wanted_pos = velocity.rotated(90).round().rotated(90).round() * distance
-		Global.GravityDir['W']: wanted_pos = velocity.rotated(90).round().rotated(90).round().rotated(90).round() * distance
+		Global.Cardinal.S: wanted_pos = velocity.rotated(0).round() * distance
+		Global.Cardinal.E: wanted_pos = velocity.rotated(90).round() * distance
+		Global.Cardinal.N: wanted_pos = velocity.rotated(90).round().rotated(90).round() * distance
+		Global.Cardinal.W: wanted_pos = velocity.rotated(90).round().rotated(90).round().rotated(90).round() * distance
 		# 									doing this shit ^ cause godot can't properly rotate (1,0) 180 degrees
 	position = position.move_toward(wanted_pos, smooth_speed * delta)

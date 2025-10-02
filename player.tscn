@@ -17,6 +17,8 @@ script = ExtResource("1_onrkg")
 ignore_rotation = false
 zoom = Vector2(0.5, 0.5)
 rotation_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
 script = ExtResource("2_1jxqw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -51,3 +53,8 @@ walk_init_rot = 145
 walk_speed = 10
 jump_rot = 135
 fall_rot = -145
+
+[node name="CoyoteeTimer" type="Timer" parent="."]
+wait_time = 0.2
+
+[connection signal="timeout" from="CoyoteeTimer" to="." method="_on_coyotee_timer_timeout"]
