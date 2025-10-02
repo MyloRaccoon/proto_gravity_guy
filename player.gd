@@ -29,6 +29,7 @@ var in_brume = false
 func _physics_process(_delta: float) -> void:
 	
 	if switching:
+		can_switch = false
 		jumping = false
 		velocity = Vector2.ZERO
 		match switch_dir:
