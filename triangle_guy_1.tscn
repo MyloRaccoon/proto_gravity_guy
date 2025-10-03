@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://dbku3afo2bbb2"]
+[gd_scene load_steps=7 format=3 uid="uid://dbku3afo2bbb2"]
 
 [ext_resource type="Texture2D" uid="uid://ddvshpykdtk53" path="res://assets/TRIANGLE.png" id="1_86sby"]
 [ext_resource type="Script" uid="uid://b3x0m81whwqe5" path="res://triangle_guy_1.gd" id="1_v4wvv"]
@@ -11,6 +11,8 @@ size = Vector2(105, 11)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_533an"]
 size = Vector2(28, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nmjan"]
 
 [node name="TriangleGuy1" type="CharacterBody2D"]
 script = ExtResource("1_v4wvv")
@@ -29,6 +31,7 @@ position = Vector2(-9, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox"]
 position = Vector2(1.5, -55.5)
 shape = SubResource("RectangleShape2D_86sby")
+debug_color = Color(0, 1, 0, 0.41960785)
 
 [node name="hitbox" type="Area2D" parent="."]
 position = Vector2(-9, 0)
@@ -36,11 +39,40 @@ position = Vector2(-9, 0)
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="hitbox"]
 position = Vector2(44, -26)
 shape = SubResource("RectangleShape2D_533an")
+debug_color = Color(1, 0, 0, 0.41960785)
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
-position = Vector2(-53, -26)
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(-44, -26)
 shape = SubResource("RectangleShape2D_533an")
+debug_color = Color(1, 0, 0, 0.41960785)
 
-[node name="flip_area" type="Area2D" parent="."]
+[node name="flip_area_left" type="Area2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="flip_area"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="flip_area_left"]
+position = Vector2(-60, 55)
+shape = SubResource("RectangleShape2D_nmjan")
+
+[node name="flip_area__wall_left" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="flip_area__wall_left"]
+position = Vector2(-84, 12)
+shape = SubResource("RectangleShape2D_nmjan")
+
+[node name="flip_area_right" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="flip_area_right"]
+position = Vector2(50, 55)
+shape = SubResource("RectangleShape2D_nmjan")
+
+[node name="flip_area__wall_right" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="flip_area__wall_right"]
+position = Vector2(75, 12)
+shape = SubResource("RectangleShape2D_nmjan")
+
+[connection signal="area_entered" from="hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_exited" from="flip_area_left" to="." method="_on_flip_area_left_body_exited"]
+[connection signal="body_entered" from="flip_area__wall_left" to="." method="_on_flip_area__wall_left_body_entered"]
+[connection signal="body_exited" from="flip_area_right" to="." method="_on_flip_area_right_body_exited"]
+[connection signal="body_entered" from="flip_area__wall_right" to="." method="_on_flip_area__wall_right_body_entered"]
