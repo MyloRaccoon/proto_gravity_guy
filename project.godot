@@ -22,3 +22,4 @@ Global="*res://global.gd"
 [global_group]
 
 player_hitbox=""
+player_brumebox=""

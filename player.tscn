@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://b33rebn7pdwx1"]
+[gd_scene load_steps=10 format=3 uid="uid://b33rebn7pdwx1"]
 
 [ext_resource type="Script" uid="uid://bhcc0o5xb2sun" path="res://player.gd" id="1_onrkg"]
 [ext_resource type="Script" uid="uid://vhxnp8re5mc6" path="res://camera.gd" id="2_1jxqw"]
@@ -12,6 +12,9 @@ radius = 61.073727
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2hs0m"]
 size = Vector2(106, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2hs0m"]
+radius = 2.0
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_onrkg")
@@ -36,7 +39,7 @@ texture = ExtResource("3_hqtel")
 script = ExtResource("4_2hs0m")
 
 [node name="R_Leg" type="Sprite2D" parent="sprite"]
-position = Vector2(29.000004, 28)
+position = Vector2(26.000004, 25.000002)
 rotation = 1.0471976
 texture = ExtResource("4_sweqy")
 offset = Vector2(16, 0)
@@ -47,7 +50,7 @@ walk_speed = 10
 fall_rot = -30
 
 [node name="L_Leg" type="Sprite2D" parent="sprite"]
-position = Vector2(-28, 28)
+position = Vector2(-25, 25)
 rotation = 2.5307274
 texture = ExtResource("4_sweqy")
 offset = Vector2(16, 0)
@@ -67,5 +70,10 @@ wait_time = 0.2
 position = Vector2(-1, 51)
 shape = SubResource("RectangleShape2D_2hs0m")
 debug_color = Color(0, 1, 0, 0.41960785)
+
+[node name="brume_area" type="Area2D" parent="." groups=["player_brumebox"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="brume_area"]
+shape = SubResource("CircleShape2D_2hs0m")
 
 [connection signal="timeout" from="CoyoteeTimer" to="." method="_on_coyotee_timer_timeout"]

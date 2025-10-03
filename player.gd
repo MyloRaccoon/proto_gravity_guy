@@ -157,6 +157,8 @@ func set_gravity(dir: GravityDir):
 			up_direction = Vector2.DOWN
 		GravityDir.W:
 			rot_goal = 270 if switch_dir == SwitchDir.LEFT else -270
+			up_direction = Vector2.RIGHT
+	gravity_dir = dir
 
 func apply_gravity():
 	match gravity_dir:
