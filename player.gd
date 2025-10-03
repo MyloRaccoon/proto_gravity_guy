@@ -142,6 +142,22 @@ func switch_gravity():
 			gravity_dir = change_chart[gravity_dir]
 			up_direction = up_direction.rotated(-90).round()
 
+func set_gravity(dir: GravityDir):
+	switching = true
+	can_switch = false
+	match dir:
+		GravityDir.S:
+			rot_goal = 0
+			up_direction = Vector2.UP
+		GravityDir.E:
+			rot_goal = 90 if switch_dir == SwitchDir.LEFT else -90
+			up_direction = Vector2.LEFT
+		GravityDir.N:
+			rot_goal = 180 if switch_dir == SwitchDir.LEFT else -180
+			up_direction = Vector2.DOWN
+		GravityDir.W:
+			rot_goal = 270 if switch_dir == SwitchDir.LEFT else -270
+
 func apply_gravity():
 	match gravity_dir:
 		GravityDir.S: velocity.y += GRAVITY
