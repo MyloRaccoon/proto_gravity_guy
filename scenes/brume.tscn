@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://bomau4mogvg2l"]
 
-[ext_resource type="Script" uid="uid://bjknuutwktikc" path="res://brume.gd" id="1_4wtxt"]
+[ext_resource type="Script" uid="uid://bjknuutwktikc" path="res://scripts/brume.gd" id="1_4wtxt"]
 [ext_resource type="Texture2D" uid="uid://cxgsywgmw4h4n" path="res://assets/brume.svg" id="2_m3ptk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gkd6a"]

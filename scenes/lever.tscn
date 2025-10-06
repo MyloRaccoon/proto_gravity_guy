@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://dm841u0lygjjm"]
 
-[ext_resource type="Script" uid="uid://ds0t17n3484dq" path="res://lever.gd" id="1_1btnt"]
+[ext_resource type="Script" uid="uid://ds0t17n3484dq" path="res://scripts/lever.gd" id="1_1btnt"]
 [ext_resource type="Texture2D" uid="uid://ctrusk1vf088m" path="res://assets/LEVERBAR.png" id="2_7uavd"]
 [ext_resource type="Texture2D" uid="uid://b0vhwdgc1t54y" path="res://assets/LEVERBASE.png" id="3_soi7j"]
 

@@ -16,13 +16,11 @@ func _ready() -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group('player_brumebox'):
 		var player = area.get_parent()
-		player.can_switch = false
-		player.in_brume = true
+		player.brumes += 1
 		player.set_gravity(gravity_dir)
 
 
 func _on_area_exited(area: Area2D) -> void:
 	if area.is_in_group('player_brumebox'):
 		var player = area.get_parent()
-		player.in_brume = false
-		player.can_switch = true
+		player.brumes -= 1

@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://dbku3afo2bbb2"]
 
 [ext_resource type="Texture2D" uid="uid://ddvshpykdtk53" path="res://assets/TRIANGLE.png" id="1_86sby"]
-[ext_resource type="Script" uid="uid://b3x0m81whwqe5" path="res://triangle_guy_1.gd" id="1_v4wvv"]
+[ext_resource type="Script" uid="uid://b3x0m81whwqe5" path="res://scripts/triangle_guy_1.gd" id="1_v4wvv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v4wvv"]
 size = Vector2(74, 44)

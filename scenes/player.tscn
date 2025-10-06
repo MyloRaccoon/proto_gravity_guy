@@ -1,11 +1,11 @@
 [gd_scene load_steps=10 format=3 uid="uid://b33rebn7pdwx1"]
 
-[ext_resource type="Script" uid="uid://bhcc0o5xb2sun" path="res://player.gd" id="1_onrkg"]
-[ext_resource type="Script" uid="uid://vhxnp8re5mc6" path="res://camera.gd" id="2_1jxqw"]
+[ext_resource type="Script" uid="uid://bhcc0o5xb2sun" path="res://scripts/player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://vhxnp8re5mc6" path="res://scripts/camera.gd" id="2_1jxqw"]
 [ext_resource type="Texture2D" uid="uid://u54thkgl42yr" path="res://assets/body.png" id="3_hqtel"]
-[ext_resource type="Script" uid="uid://b5trha2bhvxax" path="res://body.gd" id="4_2hs0m"]
+[ext_resource type="Script" uid="uid://b5trha2bhvxax" path="res://scripts/body.gd" id="4_2hs0m"]
 [ext_resource type="Texture2D" uid="uid://gn5yq3t3shex" path="res://assets/leg.png" id="4_sweqy"]
-[ext_resource type="Script" uid="uid://dxuog6hh5tdpe" path="res://leg.gd" id="5_sweqy"]
+[ext_resource type="Script" uid="uid://dxuog6hh5tdpe" path="res://scripts/leg.gd" id="5_sweqy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
 radius = 61.073727
@@ -29,12 +29,15 @@ drag_vertical_enabled = true
 script = ExtResource("2_1jxqw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 38.000004)
+scale = Vector2(1, 0.37)
 shape = SubResource("CircleShape2D_onrkg")
 
 [node name="sprite" type="Node2D" parent="."]
 
 [node name="Body" type="Sprite2D" parent="sprite"]
-position = Vector2(0, -11.5)
+position = Vector2(0, 18.75)
+scale = Vector2(1, 0.37)
 texture = ExtResource("3_hqtel")
 script = ExtResource("4_2hs0m")
 

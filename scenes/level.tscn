@@ -1,9 +1,9 @@
 [gd_scene load_steps=7 format=4 uid="uid://cuy73oxuq3jaq"]
 
-[ext_resource type="PackedScene" uid="uid://vcuxtw3ql516" path="res://gravity_zone.tscn" id="1_0b4ue"]
-[ext_resource type="PackedScene" uid="uid://dbku3afo2bbb2" path="res://triangle_guy_1.tscn" id="2_oi3di"]
+[ext_resource type="PackedScene" uid="uid://vcuxtw3ql516" path="res://scenes/gravity_zone.tscn" id="1_0b4ue"]
+[ext_resource type="PackedScene" uid="uid://dbku3afo2bbb2" path="res://scenes/triangle_guy_1.tscn" id="2_oi3di"]
 [ext_resource type="Texture2D" uid="uid://bcs3yaa8ws7dq" path="res://assets/BLOCK.png" id="2_vonw3"]
-[ext_resource type="PackedScene" uid="uid://bpphgrluenh8c" path="res://gravity_block.tscn" id="3_oi3di"]
+[ext_resource type="PackedScene" uid="uid://bpphgrluenh8c" path="res://scenes/gravity_block.tscn" id="3_oi3di"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u52ul"]
 texture = ExtResource("2_vonw3")

@@ -3,7 +3,7 @@ extends Node
 enum Cardinal {S, E, N, W}
 enum Direction {LEFT, RIGHT}
 
-var player_tcsn = preload("res://player.tscn")
+var player_tcsn = preload("res://scenes/player.tscn")
 var player: Player
 
 func load_player():

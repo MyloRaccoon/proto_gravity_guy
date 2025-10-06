@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://d4anbopymclja"]
+
+[ext_resource type="Texture2D" uid="uid://bhooh2qey8gkp" path="res://assets/BG.png" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cuy73oxuq3jaq" path="res://scenes/level.tscn" id="2_sugp2"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.5, 0.5)
+scroll_offset = Vector2(-1, 0)
+repeat_size = Vector2(1080, 720)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D"]
+texture = ExtResource("1_0wfyh")
+
+[node name="Level" parent="." instance=ExtResource("2_sugp2")]

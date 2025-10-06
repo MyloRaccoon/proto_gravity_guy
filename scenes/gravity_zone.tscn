@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://vcuxtw3ql516"]
 
 [ext_resource type="Texture2D" uid="uid://chxo5y2bkagut" path="res://assets/GRAVITY_ZONE.png" id="1_ommba"]
-[ext_resource type="Script" uid="uid://chdertkvrwrru" path="res://gravity_zone.gd" id="1_x67g0"]
+[ext_resource type="Script" uid="uid://chdertkvrwrru" path="res://scripts/gravity_zone.gd" id="1_x67g0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x67g0"]
 size = Vector2(180, 180)

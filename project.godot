@@ -13,11 +13,11 @@ config_version=5
 config/name="proto_gravity_guy"
 run/main_scene="uid://d4anbopymclja"
 config/features=PackedStringArray("4.5", "Mobile")
-config/icon="res://icon.svg"
+config/icon="uid://d1xit4g762tiv"
 
 [autoload]
 
-Global="*res://global.gd"
+Global="*res://scripts/global.gd"
 
 [global_group]
 

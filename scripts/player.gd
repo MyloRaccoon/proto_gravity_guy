@@ -6,6 +6,7 @@ class_name Player
 @onready var spr_rleg = $sprite/R_Leg
 @onready var spr_lleg = $sprite/L_Leg
 @onready var coyotee_timer = $CoyoteeTimer
+@onready var collision = $CollisionShape2D
 
 const SPEED = 1000
 const GRAVITY = 50
@@ -25,9 +26,12 @@ var rot_goal = 0
 var jump_frame = 0
 var jumping = false
 var walking = 0
-var in_brume = false
+var brumes = 0
 var last_is_on_floor = false
 var coyotee_time = false
+
+func is_in_brume() -> bool:
+	return brumes > 0
 
 func _physics_process(_delta: float) -> void:
 	
@@ -54,7 +58,7 @@ func _physics_process(_delta: float) -> void:
 	if not is_on_floor():
 		apply_gravity()
 	
-	if is_on_floor() and (not switching) and (not in_brume):
+	if is_on_floor() and (not switching) and (not is_in_brume()):
 		can_switch = true
 		
 	if not switching:
@@ -72,6 +76,12 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func _process(_delta: float) -> void:
+	var crouching = Input.is_action_pressed('ui_down') and is_on_floor()
+	spr_body.scale.y = 0.37 if crouching else 1.0
+	spr_body.position.y = 18.75 if crouching else -11.5
+	collision.scale.y = 0.37 if crouching else 1.0
+	collision.position.y = 38.0 if crouching else .0
+	
 	sprite.modulate = Color8(255, 255, 255) if can_switch else Color8(255, 140, 255)
 	spr_body.flip_v = switch_dir == SwitchDir['LEFT']
 	if walking == 1:
