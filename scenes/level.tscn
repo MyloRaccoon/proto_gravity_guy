@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://cuy73oxuq3jaq"]
+[gd_scene load_steps=11 format=4 uid="uid://cuy73oxuq3jaq"]
 
 [ext_resource type="PackedScene" uid="uid://vcuxtw3ql516" path="res://scenes/gravity_zone.tscn" id="1_0b4ue"]
 [ext_resource type="Texture2D" uid="uid://bhooh2qey8gkp" path="res://assets/BG.png" id="1_klq6b"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bpphgrluenh8c" path="res://scenes/gravity_block.tscn" id="3_oi3di"]
 [ext_resource type="PackedScene" uid="uid://dm841u0lygjjm" path="res://scenes/lever.tscn" id="5_ppgk2"]
 [ext_resource type="PackedScene" uid="uid://buk1v53q6nebn" path="res://scenes/teleporter.tscn" id="6_2r41h"]
+[ext_resource type="PackedScene" uid="uid://btd8a2cdws21a" path="res://scenes/checkpoint.tscn" id="8_b121j"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u52ul"]
 texture = ExtResource("2_vonw3")
@@ -85,3 +86,6 @@ dest_scene = "uid://cuy73oxuq3jaq"
 
 [node name="Marker2D" type="Marker2D" parent="."]
 position = Vector2(2826, -3162)
+
+[node name="Checkpoint" parent="." instance=ExtResource("8_b121j")]
+position = Vector2(3361, -2999)

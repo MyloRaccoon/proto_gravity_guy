@@ -11,6 +11,10 @@ var player: Player
 var trans_tscn = preload("res://scenes/transition.tscn")
 var trans: Transition
 
+var last_check_point = Vector2(0, -1)
+
+var checkpoints = []
+
 func _on_node_added(node):
 	if node == get_tree().current_scene:
 		changed_zone.emit()

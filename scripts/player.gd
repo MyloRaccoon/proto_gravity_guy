@@ -32,6 +32,7 @@ var coyotee_time = false
 
 var in_tp = false
 var tp_pos = Vector2.ZERO
+var pos_before_tp = Vector2.ZERO
 
 func is_in_brume() -> bool:
 	return brumes > 0
@@ -122,7 +123,7 @@ func _process(_delta: float) -> void:
 		spr_body.rotation_degrees -= 10
 		spr_rleg.rotation_degrees -= 10
 		spr_lleg.rotation_degrees += 10
-		position += (tp_pos - position).normalized()
+		position += (tp_pos - pos_before_tp).normalized()
 		sprite.scale -= Vector2(.01, .01)
 		
 

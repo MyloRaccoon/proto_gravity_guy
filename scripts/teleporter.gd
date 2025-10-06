@@ -6,6 +6,7 @@ extends Area2D
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
+		body.pos_before_tp = body.position
 		body.tp_pos = position
 		body.in_tp = true
 		await get_tree().create_timer(1).timeout

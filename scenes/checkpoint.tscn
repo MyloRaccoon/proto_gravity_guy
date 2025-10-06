@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://btd8a2cdws21a"]
+
+[ext_resource type="Script" uid="uid://bs4t3pk3tx1ay" path="res://scripts/checkpoint.gd" id="1_vsimk"]
+[ext_resource type="Texture2D" uid="uid://dqmh55nto0cjd" path="res://assets/FLAG.png" id="1_ywqth"]
+[ext_resource type="Texture2D" uid="uid://tot65hd43xu2" path="res://assets/CHECKPOINT.png" id="1_yyywg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yyywg"]
+size = Vector2(102, 238)
+
+[node name="Checkpoint" type="Area2D"]
+script = ExtResource("1_vsimk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_yyywg")
+
+[node name="flag_spr" type="Sprite2D" parent="."]
+position = Vector2(3, -90)
+texture = ExtResource("1_ywqth")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_yyywg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
