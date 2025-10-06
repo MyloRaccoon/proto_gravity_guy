@@ -30,10 +30,16 @@ var brumes = 0
 var last_is_on_floor = false
 var coyotee_time = false
 
+var in_tp = false
+var tp_pos = Vector2.ZERO
+
 func is_in_brume() -> bool:
 	return brumes > 0
 
 func _physics_process(_delta: float) -> void:
+	
+	if in_tp:
+		return
 	
 	if last_is_on_floor != is_on_floor():
 		coyotee_time = true
@@ -110,6 +116,15 @@ func _process(_delta: float) -> void:
 	spr_rleg.falling = is_falling()
 	spr_lleg.walking = walking != 0
 	spr_rleg.walking = walking != 0
+	
+	if in_tp:
+		rotation_degrees += 6
+		spr_body.rotation_degrees -= 10
+		spr_rleg.rotation_degrees -= 10
+		spr_lleg.rotation_degrees += 10
+		position += (tp_pos - position).normalized()
+		sprite.scale -= Vector2(.01, .01)
+		
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept") and can_switch:

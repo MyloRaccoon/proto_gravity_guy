@@ -12,4 +12,4 @@ func switch_active():
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		switch_active()
-		body.switch_dir = Global.SwitchDir['LEFT'] if is_active else Global.SwitchDir['RIGHT']
+		body.switch_dir = Global.Direction['LEFT'] if is_active else Global.Direction['RIGHT']
