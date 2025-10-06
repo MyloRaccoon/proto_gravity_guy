@@ -25,9 +25,10 @@ func load_player(position: Vector2):
 	get_tree().current_scene.add_child(player)
 
 func _ready() -> void:
-	get_tree().node_added.connect(_on_node_added)
-	load_player(Vector2(0, -1))
-	call_deferred("add_transition")
+	if get_tree().current_scene is Level:
+		get_tree().node_added.connect(_on_node_added)
+		load_player(get_tree().current_scene.spawn_point)
+		call_deferred("add_transition")
 	
 func add_transition():
 	trans = trans_tscn.instantiate()

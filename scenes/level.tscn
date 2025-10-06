@@ -1,6 +1,7 @@
-[gd_scene load_steps=11 format=4 uid="uid://cuy73oxuq3jaq"]
+[gd_scene load_steps=13 format=4 uid="uid://cuy73oxuq3jaq"]
 
 [ext_resource type="PackedScene" uid="uid://vcuxtw3ql516" path="res://scenes/gravity_zone.tscn" id="1_0b4ue"]
+[ext_resource type="Script" uid="uid://c2vse2dyyw8yy" path="res://scripts/level.gd" id="1_8c41q"]
 [ext_resource type="Texture2D" uid="uid://bhooh2qey8gkp" path="res://assets/BG.png" id="1_klq6b"]
 [ext_resource type="PackedScene" uid="uid://dbku3afo2bbb2" path="res://scenes/triangle_guy_1.tscn" id="2_oi3di"]
 [ext_resource type="Texture2D" uid="uid://bcs3yaa8ws7dq" path="res://assets/BLOCK.png" id="2_vonw3"]
@@ -8,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dm841u0lygjjm" path="res://scenes/lever.tscn" id="5_ppgk2"]
 [ext_resource type="PackedScene" uid="uid://buk1v53q6nebn" path="res://scenes/teleporter.tscn" id="6_2r41h"]
 [ext_resource type="PackedScene" uid="uid://btd8a2cdws21a" path="res://scenes/checkpoint.tscn" id="8_b121j"]
+[ext_resource type="PackedScene" uid="uid://bbw3oj5rq8prw" path="res://scenes/lazer.tscn" id="10_olg7q"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u52ul"]
 texture = ExtResource("2_vonw3")
@@ -21,6 +23,7 @@ physics_layer_0/collision_layer = 1
 sources/2 = SubResource("TileSetAtlasSource_u52ul")
 
 [node name="Level" type="Node2D" groups=["level"]]
+script = ExtResource("1_8c41q")
 
 [node name="Parallax2D" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.5, 0.5)
@@ -89,3 +92,6 @@ position = Vector2(2826, -3162)
 
 [node name="Checkpoint" parent="." instance=ExtResource("8_b121j")]
 position = Vector2(3361, -2999)
+
+[node name="Lazer" parent="." instance=ExtResource("10_olg7q")]
+position = Vector2(3922, -2503)

@@ -74,4 +74,4 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body is Player:
-		Global.tp(Global.last_check_point, get_tree().current_scene.scene_file_path)
+		body.kill()
