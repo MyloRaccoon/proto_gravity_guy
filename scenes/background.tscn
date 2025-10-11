@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://y1y6l57krjxj"]
+
+[ext_resource type="Texture2D" uid="uid://bhooh2qey8gkp" path="res://assets/BG.png" id="1_bkp1e"]
+[ext_resource type="Script" uid="uid://syqm0dklqve5" path="res://scripts/background.gd" id="1_y0upk"]
+
+[node name="background" type="Parallax2D"]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(1080, 720)
+repeat_times = 5
+script = ExtResource("1_y0upk")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-259, -352)
+texture = ExtResource("1_bkp1e")

@@ -1,0 +1,198 @@
+[gd_scene load_steps=13 format=4 uid="uid://daxsanqg5svnk"]
+
+[ext_resource type="Script" uid="uid://b6mcmp633f44f" path="res://scripts/intro.gd" id="1_bu1yb"]
+[ext_resource type="Texture2D" uid="uid://bhooh2qey8gkp" path="res://assets/BG.png" id="1_ioskq"]
+[ext_resource type="TileSet" uid="uid://d0l2o8bjcyp0l" path="res://resources/tilemap.tres" id="2_4bx60"]
+[ext_resource type="Texture2D" uid="uid://c7kierx5swlcf" path="res://assets/HOUSE.png" id="3_i2l1n"]
+[ext_resource type="Texture2D" uid="uid://cxqcma5fu8ec6" path="res://assets/controls/KEY.svg" id="4_wfs7u"]
+[ext_resource type="Texture2D" uid="uid://cdbs1ti5wy6kl" path="res://assets/controls/LARGEKEY.svg" id="5_es01l"]
+[ext_resource type="PackedScene" uid="uid://buk1v53q6nebn" path="res://scenes/teleporter.tscn" id="6_es01l"]
+[ext_resource type="PackedScene" uid="uid://dbku3afo2bbb2" path="res://scenes/triangle_guy_1.tscn" id="7_0naf5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bu1yb"]
+size = Vector2(19666, 19452)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0naf5"]
+font_size = 50
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bu1yb"]
+font_size = 100
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_t1qkj"]
+font_size = 100
+font_color = Color(0, 0, 0, 1)
+
+[node name="intro" type="CollisionShape2D"]
+shape = SubResource("RectangleShape2D_bu1yb")
+script = ExtResource("1_bu1yb")
+spawn_point = Vector2(683, 431)
+background = ExtResource("1_ioskq")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAMAAgAAAAAAAAABAAMAAgAAAAAAAAACAAMAAgAAAAAAAAADAAMAAgAAAAAAAAAEAAMAAgAAAAAAAAAFAAMAAgAAAAAAAAAGAAMAAgAAAAAAAAAHAAMAAgAAAAAAAAAIAAMAAgAAAAAAAAAJAAMAAgAAAAAAAAAKAAMAAgAAAAAAAAAKAAIAAgAAAAAAAAALAAIAAgAAAAAAAAAMAAIAAgAAAAAAAAANAAIAAgAAAAAAAAAOAAIAAgAAAAAAAAAPAAIAAgAAAAAAAAAQAAIAAgAAAAAAAAARAAIAAgAAAAAAAAASAAIAAgAAAAAAAAATAAIAAgAAAAAAAAAUAAIAAgAAAAAAAAAVAAIAAgAAAAAAAAAVAAEAAgAAAAAAAAAVAAAAAgAAAAAAAAAVAP//AgAAAAAAAAAVAP7/AgAAAAAAAAAVAP3/AgAAAAAAAAAVAPz/AgAAAAAAAAAVAPv/AgAAAAAAAAAVAPr/AgAAAAAAAAAVAPn/AgAAAAAAAAAVAPj/AgAAAAAAAAAVAPf/AgAAAAAAAAAVAPb/AgAAAAAAAAAVAPX/AgAAAAAAAAAVAPT/AgAAAAAAAAAVAPP/AgAAAAAAAAAVAPL/AgAAAAAAAAAVAPH/AgAAAAAAAAAVAPD/AgAAAAAAAAAVAO//AgAAAAAAAAAVAO7/AgAAAAAAAAAVAO3/AgAAAAAAAAAVAOz/AgAAAAAAAAAVAOv/AgAAAAAAAAAVAOr/AgAAAAAAAAAVAOf/AgAAAAAAAAAVAOb/AgAAAAAAAAAVAOj/AgAAAAAAAAAVAOn/AgAAAAAAAAAVAOX/AgAAAAAAAAAVAOT/AgAAAAAAAAAVAOP/AgAAAAAAAAAVAOL/AgAAAAAAAAAVAOH/AgAAAAAAAAAVAOD/AgAAAAAAAAAVAN//AgAAAAAAAAAVAN7/AgAAAAAAAAAVAN3/AgAAAAAAAAAVANz/AgAAAAAAAAAVANv/AgAAAAAAAAAVANr/AgAAAAAAAAAVANn/AgAAAAAAAAAVANj/AgAAAAAAAAAVANf/AgAAAAAAAAAVANb/AgAAAAAAAAAVANX/AgAAAAAAAAAVANT/AgAAAAAAAAAVANP/AgAAAAAAAAAVANL/AgAAAAAAAAAVANH/AgAAAAAAAAAVAND/AgAAAAAAAAAVAM//AgAAAAAAAAAVAM7/AgAAAAAAAAAVAM3/AgAAAAAAAAAVAMz/AgAAAAAAAAAVAMv/AgAAAAAAAAAVAMr/AgAAAAAAAAAVAMn/AgAAAAAAAAA=")
+tile_set = ExtResource("2_4bx60")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="House" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(285, 119)
+texture = ExtResource("3_i2l1n")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(533, 541, 533, 56, 672, 56, 285, -303, -101, 55, 38, 55, 38, 541)
+
+[node name="Tutorial" type="Node2D" parent="."]
+
+[node name="lbl_move" type="Label" parent="Tutorial"]
+offset_left = 796.0
+offset_top = 90.0
+offset_right = 928.0
+offset_bottom = 159.0
+text = "Move"
+label_settings = SubResource("LabelSettings_0naf5")
+
+[node name="KeyRight" type="Sprite2D" parent="Tutorial"]
+position = Vector2(932, 226)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_wfs7u")
+
+[node name="Label" type="Label" parent="Tutorial/KeyRight"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -91.0
+offset_top = -91.0
+offset_right = -91.0
+offset_bottom = -91.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "D"
+label_settings = SubResource("LabelSettings_bu1yb")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyLeft" type="Sprite2D" parent="Tutorial"]
+position = Vector2(806, 228)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_wfs7u")
+
+[node name="Label" type="Label" parent="Tutorial/KeyLeft"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -91.0
+offset_top = -91.0
+offset_right = -91.0
+offset_bottom = -91.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Q"
+label_settings = SubResource("LabelSettings_bu1yb")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="lbl_jump" type="Label" parent="Tutorial"]
+offset_left = 1668.0
+offset_top = -105.0
+offset_right = 1800.0
+offset_bottom = -36.0
+text = "Jump"
+label_settings = SubResource("LabelSettings_0naf5")
+
+[node name="KeyUp" type="Sprite2D" parent="Tutorial"]
+position = Vector2(1732, 41)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_wfs7u")
+
+[node name="Label" type="Label" parent="Tutorial/KeyUp"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -91.0
+offset_top = -91.0
+offset_right = -91.0
+offset_bottom = -91.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Z"
+label_settings = SubResource("LabelSettings_t1qkj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="lbl_switch" type="Label" parent="Tutorial"]
+offset_left = 3118.0
+offset_top = -196.0
+offset_right = 3478.0
+offset_bottom = -127.0
+text = "Change gravity"
+label_settings = SubResource("LabelSettings_0naf5")
+
+[node name="SpaceBar" type="Sprite2D" parent="Tutorial"]
+position = Vector2(3276, -34)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_es01l")
+
+[node name="Label" type="Label" parent="Tutorial/SpaceBar"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -194.5
+offset_top = -91.0
+offset_right = -194.5
+offset_bottom = -91.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SPACE"
+label_settings = SubResource("LabelSettings_t1qkj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="crouch_tuto" type="Node2D" parent="Tutorial"]
+position = Vector2(3370, -740)
+rotation = -1.5707964
+
+[node name="lbl_crouch" type="Label" parent="Tutorial/crouch_tuto"]
+offset_left = 24.000008
+offset_top = -113.0
+offset_right = 196.0
+offset_bottom = 28.0
+text = "Crouch
+"
+label_settings = SubResource("LabelSettings_0naf5")
+
+[node name="KeyDown" type="Sprite2D" parent="Tutorial/crouch_tuto"]
+position = Vector2(104, 28)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_wfs7u")
+
+[node name="Label" type="Label" parent="Tutorial/crouch_tuto/KeyDown"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -91.0
+offset_top = -91.0
+offset_right = -91.0
+offset_bottom = -91.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "S"
+label_settings = SubResource("LabelSettings_bu1yb")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="lbl_switch2" type="Label" parent="Tutorial/crouch_tuto"]
+offset_left = 696.0
+offset_top = 42.00006
+offset_right = 1056.0
+offset_bottom = 111.00006
+text = "GO !!"
+label_settings = SubResource("LabelSettings_0naf5")
+
+[node name="Teleporter" parent="." instance=ExtResource("6_es01l")]
+position = Vector2(3588, -1625)
+dest_scene = "uid://cuy73oxuq3jaq"
+
+[node name="TriangleGuy1" parent="." instance=ExtResource("7_0naf5")]
+position = Vector2(2920, 315)

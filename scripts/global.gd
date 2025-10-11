@@ -11,7 +11,7 @@ var player: Player
 var trans_tscn = preload("res://scenes/transition.tscn")
 var trans: Transition
 
-var last_check_point = Vector2(0, -1)
+var last_check_point
 
 var checkpoints = []
 
@@ -20,14 +20,16 @@ func _on_node_added(node):
 		changed_zone.emit()
 
 func load_player(position: Vector2):
+	last_check_point = position
 	player = player_tcsn.instantiate()
 	player.position = position
 	get_tree().current_scene.add_child(player)
 
 func _ready() -> void:
-	if get_tree().current_scene is Level:
+	var current_scene = get_tree().current_scene
+	if current_scene is Map:
 		get_tree().node_added.connect(_on_node_added)
-		load_player(get_tree().current_scene.spawn_point)
+		load_player(current_scene.spawn_point)
 		call_deferred("add_transition")
 	
 func add_transition():

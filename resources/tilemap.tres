@@ -1,0 +1,14 @@
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://d0l2o8bjcyp0l"]
+
+[ext_resource type="Texture2D" uid="uid://bcs3yaa8ws7dq" path="res://assets/BLOCK.png" id="1_lwgwv"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u52ul"]
+texture = ExtResource("1_lwgwv")
+texture_region_size = Vector2i(180, 180)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-90, -90, 90, -90, 90, 90, -90, 90)
+
+[resource]
+tile_size = Vector2i(180, 180)
+physics_layer_0/collision_layer = 1
+sources/2 = SubResource("TileSetAtlasSource_u52ul")

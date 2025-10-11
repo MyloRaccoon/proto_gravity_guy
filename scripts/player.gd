@@ -72,7 +72,7 @@ func _physics_process(_delta: float) -> void:
 		
 	if not switching:
 		if jumping:
-			if Input.is_action_pressed("ui_up") and jump_frame < MAX_JUMP_FRAME:
+			if Input.is_action_pressed("jump") and jump_frame < MAX_JUMP_FRAME:
 				jump_frame += 1
 				apply_jump()
 			else:
@@ -89,7 +89,7 @@ func _process(_delta: float) -> void:
 		sprite.skew += 5
 		return
 	
-	var crouching = Input.is_action_pressed('ui_down') and is_on_floor()
+	var crouching = Input.is_action_pressed('down') and is_on_floor()
 	spr_body.scale.y = 0.37 if crouching else 1.0
 	spr_body.position.y = 18.75 if crouching else -11.5
 	collision.scale.y = 0.37 if crouching else 1.0
@@ -134,9 +134,9 @@ func _process(_delta: float) -> void:
 		
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept") and can_switch:
+	if event.is_action_pressed("switch") and can_switch:
 		switch_gravity()
-	if event.is_action_pressed("ui_up") and (is_on_floor() or coyotee_time) and not switching:
+	if event.is_action_pressed("jump") and (is_on_floor() or coyotee_time) and not switching:
 		jump()
 
 func clamp_velocity():
@@ -212,12 +212,12 @@ func apply_jump():
 		GravityDir.W: velocity.x = JUMP_SPEED
 
 func move():
-	walking = Input.get_axis("ui_left", "ui_right")
+	walking = Input.get_axis("left", "right")
 	match gravity_dir:
-		GravityDir.S: velocity.x = Input.get_axis("ui_left", "ui_right") * SPEED
-		GravityDir.E: velocity.y = Input.get_axis("ui_right", "ui_left") * SPEED
-		GravityDir.N: velocity.x = Input.get_axis("ui_right", "ui_left") * SPEED
-		GravityDir.W: velocity.y = Input.get_axis("ui_left", "ui_right") * SPEED
+		GravityDir.S: velocity.x = Input.get_axis("left", "right") * SPEED
+		GravityDir.E: velocity.y = Input.get_axis("right", "left") * SPEED
+		GravityDir.N: velocity.x = Input.get_axis("right", "left") * SPEED
+		GravityDir.W: velocity.y = Input.get_axis("left", "right") * SPEED
 
 func is_falling():
 	match gravity_dir:
