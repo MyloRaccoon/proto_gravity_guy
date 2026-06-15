@@ -20,8 +20,8 @@ const SwitchDir = Global.Direction
 @export var gravity_dir: GravityDir
 @export var switch_dir: SwitchDir
 
-var switching = false
-var can_switch = true
+var gravity_rotating = false
+var can_rotate_gravity = true
 var rot_goal = 0
 var jump_frame = 0
 var jumping = false
@@ -48,8 +48,8 @@ func _physics_process(_delta: float) -> void:
 		coyotee_time = true
 		coyotee_timer.start()
 	
-	if switching:
-		can_switch = false
+	if gravity_rotating:
+		can_rotate_gravity = false
 		jumping = false
 		velocity = Vector2.ZERO
 		match switch_dir:
@@ -57,20 +57,20 @@ func _physics_process(_delta: float) -> void:
 				rotation_degrees -= 5
 				if rotation_degrees <= rot_goal:
 					rotation_degrees = rot_goal
-					switching = false
+					gravity_rotating = false
 			SwitchDir.RIGHT: 
 				rotation_degrees += 5
 				if rotation_degrees >= rot_goal:
 					rotation_degrees = rot_goal
-					switching = false
+					gravity_rotating = false
 	
 	if not is_on_floor():
 		apply_gravity()
 	
-	if is_on_floor() and (not switching) and (not is_in_brume()):
-		can_switch = true
+	if is_on_floor() and (not gravity_rotating) and (not is_in_brume()):
+		can_rotate_gravity = true
 		
-	if not switching:
+	if not gravity_rotating:
 		if jumping:
 			if Input.is_action_pressed("jump") and jump_frame < MAX_JUMP_FRAME:
 				jump_frame += 1
@@ -95,7 +95,7 @@ func _process(_delta: float) -> void:
 	collision.scale.y = 0.37 if crouching else 1.0
 	collision.position.y = 38.0 if crouching else .0
 	
-	sprite.modulate = Color8(255, 255, 255) if can_switch else Color8(255, 140, 255)
+	sprite.modulate = Color8(255, 255, 255) if can_rotate_gravity else Color8(255, 140, 255)
 	spr_body.flip_v = switch_dir == SwitchDir['LEFT']
 	if walking == 1:
 		spr_body.flip_h = false
@@ -134,9 +134,9 @@ func _process(_delta: float) -> void:
 		
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("switch") and can_switch:
-		switch_gravity()
-	if event.is_action_pressed("jump") and (is_on_floor() or coyotee_time) and not switching:
+	if event.is_action_pressed("switch") and can_rotate_gravity:
+		start_gravity_rotation()
+	if event.is_action_pressed("jump") and (is_on_floor() or coyotee_time) and not gravity_rotating:
 		jump()
 
 func clamp_velocity():
@@ -149,9 +149,9 @@ func clamp_velocity():
 	if velocity.y < -MAX_VELOCITY:
 		velocity.y = -MAX_VELOCITY
 
-func switch_gravity():
-	switching = true
-	can_switch = false
+func start_gravity_rotation():
+	gravity_rotating = true
+	can_rotate_gravity = false
 	match switch_dir:
 		SwitchDir["LEFT"]: 
 			rot_goal += 90
@@ -175,8 +175,8 @@ func switch_gravity():
 			up_direction = up_direction.rotated(-90).round()
 
 func set_gravity(dir: GravityDir):
-	switching = true
-	can_switch = false
+	gravity_rotating = true
+	can_rotate_gravity = false
 	match dir:
 		GravityDir.S:
 			rot_goal = 0
@@ -232,4 +232,5 @@ func _on_coyotee_timer_timeout() -> void:
 	
 func kill():
 	dying = true
-	Global.tp(Global.last_check_point, get_tree().current_scene.scene_file_path)
+	var level = get_tree().current_scene
+	Global.tp(Global.last_check_point, Global.last_check_point_dir, level.scene_file_path)

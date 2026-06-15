@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
-@onready var sprite = $Sprite2D
+@onready var sprite_head = $sprite/Triangle1Head
+@onready var animation = $animation
 
 const GravityDir = Global.Cardinal
 const Direction = Global.Direction
@@ -14,7 +15,8 @@ const GRAVITY = 50
 var walking = true
 
 func _ready() -> void:
-	sprite.flip_h = direction == Direction.LEFT
+	sprite_head.flip_h = direction == Direction.LEFT
+	animation.current_animation = "default"
 	match gravity_dir:
 		GravityDir.S: rotation_degrees = 0 
 		GravityDir.E: rotation_degrees = -90 
@@ -23,7 +25,7 @@ func _ready() -> void:
 
 func switch_direction():
 	direction = Direction.LEFT if direction == Direction.RIGHT else Direction.RIGHT
-	sprite.flip_h = direction == Direction.LEFT
+	sprite_head.flip_h = direction == Direction.LEFT
 
 func walk():
 	match gravity_dir:

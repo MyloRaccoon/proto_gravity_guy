@@ -4,6 +4,7 @@ class_name Map
 const DARKENING_DISTANCE = 5000.0
 
 @export var spawn_point: Vector2
+@export var gravity_dir: Global.Cardinal
 @export_category('Background')
 @export var background: Texture2D
 @export var scroll_scale: Vector2 = Vector2(0.5, 0.5)

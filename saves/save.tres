@@ -1,0 +1,8 @@
+[gd_resource type="PackedDataContainer" script_class="Save" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/save.gd" id="1_t2yax"]
+
+[resource]
+script = ExtResource("1_t2yax")
+map_path = "res://scenes/intro.tscn"
+player_position = Vector2(683, 431)

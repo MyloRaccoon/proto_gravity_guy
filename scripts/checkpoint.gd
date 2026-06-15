@@ -1,6 +1,8 @@
 extends Area2D
 class_name Checkpoint
 
+@export var gravity_dir: Global.Cardinal
+
 @onready var flag = $flag_spr
 @onready var id = get_parent().name + "_" + name
 
@@ -29,6 +31,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is Player and state == States.DISABLED:
 		state = States.ENABLING
 		Global.last_check_point = position
+		Global.last_check_point_dir = gravity_dir
 		Global.checkpoints.append(id)
 
 func _ready() -> void:
