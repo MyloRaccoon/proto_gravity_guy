@@ -1,6 +1,6 @@
-[gd_scene load_steps=4 format=3 uid="uid://bpphgrluenh8c"]
+[gd_scene format=3 uid="uid://bpphgrluenh8c"]
 
-[ext_resource type="Texture2D" uid="uid://7lk23cvubbnk" path="res://assets/GRAVITY_BLOCK.png" id="1_6nqja"]
+[ext_resource type="Texture2D" uid="uid://c0cb6a5ncmrgx" path="res://assets/ITEMS/GRAVITY_BLOCK.png" id="1_6nqja"]
 [ext_resource type="Script" uid="uid://dcv466x0mycqj" path="res://scripts/gravity_block.gd" id="1_xj0iw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xj0iw"]

@@ -1,7 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://bbw3oj5rq8prw"]
+[gd_scene format=3 uid="uid://bbw3oj5rq8prw"]
 
 [ext_resource type="Script" uid="uid://bcqwj7pokadnd" path="res://scripts/lazer.gd" id="1_14yh8"]
-[ext_resource type="Texture2D" uid="uid://cjccaycr28770" path="res://assets/LAZER.png" id="1_ojbhb"]
+[ext_resource type="Texture2D" uid="uid://crjje3j1vxk3y" path="res://assets/ITEMS/LAZER.png" id="1_ojbhb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_14yh8"]
 size = Vector2(406, 42)

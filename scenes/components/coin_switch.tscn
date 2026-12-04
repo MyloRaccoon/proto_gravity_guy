@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bhesbxxsbandl"]
+
+[ext_resource type="Script" uid="uid://bd1edlvjdoici" path="res://scripts/coin_switch.gd" id="1_54o5h"]
+[ext_resource type="Texture2D" uid="uid://b6nk5y85rgiam" path="res://assets/ITEMS/SWITCHOFF.png" id="1_le3jr"]
+[ext_resource type="Texture2D" uid="uid://cwcwo0blgu0dr" path="res://assets/ITEMS/SWITCHONN.png" id="3_4mc44"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5a07p"]
+size = Vector2(98, 48)
+
+[node name="CoinSwitch" type="Area2D" unique_id=2142196472]
+script = ExtResource("1_54o5h")
+
+[node name="OFF" type="Sprite2D" parent="." unique_id=1047510732]
+texture = ExtResource("1_le3jr")
+
+[node name="ON" type="Sprite2D" parent="." unique_id=1507581806]
+position = Vector2(0, 11)
+texture = ExtResource("3_4mc44")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1953191938]
+shape = SubResource("RectangleShape2D_5a07p")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

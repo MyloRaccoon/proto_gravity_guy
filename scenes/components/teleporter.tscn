@@ -1,49 +1,49 @@
-[gd_scene load_steps=10 format=3 uid="uid://buk1v53q6nebn"]
+[gd_scene format=3 uid="uid://buk1v53q6nebn"]
 
 [ext_resource type="Script" uid="uid://bbuq4i5o8rmsk" path="res://scripts/teleporter.gd" id="1_bdjtf"]
-[ext_resource type="Texture2D" uid="uid://cvltqej2yn1ak" path="res://assets/teleporter1.png" id="1_pce0k"]
+[ext_resource type="Texture2D" uid="uid://cxwj542l2pvv8" path="res://assets/ITEMS/teleporter1.png" id="1_pce0k"]
 [ext_resource type="Script" uid="uid://cgj88ukgrfvwa" path="res://scripts/teleporter_layer.gd" id="2_hkm18"]
-[ext_resource type="Texture2D" uid="uid://bty0gpq2cgpfg" path="res://assets/teleporter2.png" id="3_ogmxf"]
-[ext_resource type="Texture2D" uid="uid://bmyngvsnbk7ua" path="res://assets/teleporter3.png" id="4_bdjtf"]
-[ext_resource type="Texture2D" uid="uid://thpshhos3v7q" path="res://assets/teleporter4.png" id="5_x00qv"]
-[ext_resource type="Texture2D" uid="uid://c3vvsfvg0eehf" path="res://assets/teleporter5.png" id="6_rrhj2"]
-[ext_resource type="Texture2D" uid="uid://bdi7xy2xrnx17" path="res://assets/teleporter6.png" id="7_2cqyl"]
+[ext_resource type="Texture2D" uid="uid://cgn0qsx16g6v5" path="res://assets/ITEMS/teleporter2.png" id="3_ogmxf"]
+[ext_resource type="Texture2D" uid="uid://cmyiu7np5cogx" path="res://assets/ITEMS/teleporter3.png" id="4_bdjtf"]
+[ext_resource type="Texture2D" uid="uid://dwcin33v03qi2" path="res://assets/ITEMS/teleporter4.png" id="5_x00qv"]
+[ext_resource type="Texture2D" uid="uid://4jvkbcr2kwdo" path="res://assets/ITEMS/teleporter5.png" id="6_rrhj2"]
+[ext_resource type="Texture2D" uid="uid://ct3tmdeq745b" path="res://assets/ITEMS/teleporter6.png" id="7_2cqyl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ogmxf"]
 radius = 80.1561
 
-[node name="Teleporter" type="Area2D"]
+[node name="Teleporter" type="Area2D" unique_id=364317914]
 script = ExtResource("1_bdjtf")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1943916905]
 shape = SubResource("CircleShape2D_ogmxf")
 
-[node name="layer1" type="Sprite2D" parent="."]
+[node name="layer1" type="Sprite2D" parent="." unique_id=1394435601]
 texture = ExtResource("1_pce0k")
 script = ExtResource("2_hkm18")
 speed = 1
 
-[node name="layer2" type="Sprite2D" parent="."]
+[node name="layer2" type="Sprite2D" parent="." unique_id=2088129739]
 texture = ExtResource("3_ogmxf")
 script = ExtResource("2_hkm18")
 speed = 2
 
-[node name="layer3" type="Sprite2D" parent="."]
+[node name="layer3" type="Sprite2D" parent="." unique_id=671342216]
 texture = ExtResource("4_bdjtf")
 script = ExtResource("2_hkm18")
 speed = 3
 
-[node name="layer4" type="Sprite2D" parent="."]
+[node name="layer4" type="Sprite2D" parent="." unique_id=104986621]
 texture = ExtResource("5_x00qv")
 script = ExtResource("2_hkm18")
 speed = 4
 
-[node name="layer5" type="Sprite2D" parent="."]
+[node name="layer5" type="Sprite2D" parent="." unique_id=213839965]
 texture = ExtResource("6_rrhj2")
 script = ExtResource("2_hkm18")
 speed = 5
 
-[node name="layer6" type="Sprite2D" parent="."]
+[node name="layer6" type="Sprite2D" parent="." unique_id=1751040849]
 texture = ExtResource("7_2cqyl")
 script = ExtResource("2_hkm18")
 speed = 6

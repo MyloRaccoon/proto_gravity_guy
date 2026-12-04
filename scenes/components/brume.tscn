@@ -1,21 +1,21 @@
-[gd_scene load_steps=4 format=3 uid="uid://bomau4mogvg2l"]
+[gd_scene format=3 uid="uid://bomau4mogvg2l"]
 
 [ext_resource type="Script" uid="uid://bjknuutwktikc" path="res://scripts/brume.gd" id="1_4wtxt"]
-[ext_resource type="Texture2D" uid="uid://cxgsywgmw4h4n" path="res://assets/brume.svg" id="2_m3ptk"]
+[ext_resource type="Texture2D" uid="uid://d3w46so8eofb7" path="res://assets/ITEMS/brume.svg" id="2_m3ptk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gkd6a"]
 size = Vector2(100, 100)
 
-[node name="Brume" type="Area2D"]
+[node name="Brume" type="Area2D" unique_id=829918106]
 script = ExtResource("1_4wtxt")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1670216739]
 modulate = Color(1, 1, 1, 0.44313726)
 position = Vector2(2.0000083, -1.0000024)
 scale = Vector2(0.8368795, 0.89062494)
 texture = ExtResource("2_m3ptk")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=135178498]
 shape = SubResource("RectangleShape2D_gkd6a")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

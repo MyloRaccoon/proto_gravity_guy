@@ -67,9 +67,11 @@ func _physics_process(_delta: float) -> void:
 	if not is_on_floor():
 		apply_gravity()
 	
-	if is_on_floor() and (not gravity_rotating) and (not is_in_brume()):
+	if is_on_floor() and (not gravity_rotating):
 		can_rotate_gravity = true
-		
+	if is_in_brume():
+		can_rotate_gravity = false
+	
 	if not gravity_rotating:
 		if jumping:
 			if Input.is_action_pressed("jump") and jump_frame < MAX_JUMP_FRAME:

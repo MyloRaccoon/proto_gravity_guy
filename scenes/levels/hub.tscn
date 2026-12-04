@@ -1,31 +1,139 @@
-[gd_scene load_steps=7 format=4 uid="uid://cuy73oxuq3jaq"]
+[gd_scene format=4 uid="uid://cuy73oxuq3jaq"]
 
 [ext_resource type="Script" uid="uid://c2vse2dyyw8yy" path="res://scripts/level.gd" id="1_8c41q"]
-[ext_resource type="Texture2D" uid="uid://bhooh2qey8gkp" path="res://assets/BG.png" id="1_klq6b"]
+[ext_resource type="Texture2D" uid="uid://be3euajhejouj" path="res://assets/DECO/BG.png" id="1_klq6b"]
 [ext_resource type="TileSet" uid="uid://d0l2o8bjcyp0l" path="res://resources/tilemap.tres" id="4_olg7q"]
 [ext_resource type="PackedScene" uid="uid://buk1v53q6nebn" path="res://scenes/components/teleporter.tscn" id="6_2r41h"]
+[ext_resource type="PackedScene" uid="uid://bomau4mogvg2l" path="res://scenes/components/brume.tscn" id="6_erssn"]
+[ext_resource type="PackedScene" uid="uid://bpphgrluenh8c" path="res://scenes/components/gravity_block.tscn" id="7_ysqli"]
 [ext_resource type="PackedScene" uid="uid://btd8a2cdws21a" path="res://scenes/components/checkpoint.tscn" id="8_b121j"]
+[ext_resource type="PackedScene" uid="uid://vcuxtw3ql516" path="res://scenes/components/gravity_zone.tscn" id="8_frsds"]
+[ext_resource type="PackedScene" uid="uid://bbw3oj5rq8prw" path="res://scenes/components/lazer.tscn" id="9_hgdgd"]
+[ext_resource type="PackedScene" uid="uid://bhesbxxsbandl" path="res://scenes/components/coin_switch.tscn" id="10_hgdgd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ppgk2"]
-size = Vector2(10186, 9860)
+size = Vector2(14580, 11700)
 
-[node name="Hub" type="CollisionShape2D"]
+[node name="Hub" type="CollisionShape2D" unique_id=692686133]
 shape = SubResource("RectangleShape2D_ppgk2")
 script = ExtResource("1_8c41q")
 background = ExtResource("1_klq6b")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="."]
-tile_map_data = PackedByteArray("AAD8/wEAAgAAAAAAAAD+/wEAAgAAAAAAAAABAAEAAgAAAAAAAAADAAEAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAAQAAgAAAAAAAAAAAAUAAgAAAAAAAAAAAAYAAgAAAAAAAAAAAAcAAgAAAAAAAAAAAAgAAgAAAAAAAAAAAAkAAgAAAAAAAAAAAAoAAgAAAAAAAAAAAAsAAgAAAAAAAAAAAAwAAgAAAAAAAAAGAAEAAgAAAAAAAAD9//3/AgAAAAAAAAD+//3/AgAAAAAAAAD///3/AgAAAAAAAAAAAP3/AgAAAAAAAAABAP3/AgAAAAAAAAACAP3/AgAAAAAAAAD5/wEAAgAAAAAAAAADAP//AgAAAAAAAAD//wMAAgAAAAAAAAD//wQAAgAAAAAAAAD//wUAAgAAAAAAAAD//wYAAgAAAAAAAAD//wgAAgAAAAAAAAD//wcAAgAAAAAAAAD//wkAAgAAAAAAAAD//woAAgAAAAAAAAD//wsAAgAAAAAAAAD//wwAAgAAAAAAAAD9/w8AAgAAAAAAAAD+/w8AAgAAAAAAAAD//w8AAgAAAAAAAAAAAA8AAgAAAAAAAAABAA8AAgAAAAAAAAACAA8AAgAAAAAAAAD//wEAAgAAAAAAAAAAAAEAAgAAAAAAAAD9/wEAAgAAAAAAAAACAAEAAgAAAAAAAAD5/wIAAgAAAAAAAAD5/wMAAgAAAAAAAAD5/wQAAgAAAAAAAAD6/wQAAgAAAAAAAAD7/wQAAgAAAAAAAAD8/wQAAgAAAAAAAAD9/wQAAgAAAAAAAAAGAAIAAgAAAAAAAAAGAAMAAgAAAAAAAAAGAAQAAgAAAAAAAAAFAAQAAgAAAAAAAAAEAAQAAgAAAAAAAAADAAQAAgAAAAAAAAACAAQAAgAAAAAAAAD8////AgAAAAAAAAADAA4AAgAAAAAAAAADAA0AAgAAAAAAAAADAAwAAgAAAAAAAAACAAsAAgAAAAAAAAD8/w4AAgAAAAAAAAD8/w0AAgAAAAAAAAD8/wwAAgAAAAAAAAD9/wsAAgAAAAAAAAAEAAIAAgAAAAAAAAD7/wIAAgAAAAAAAAA=")
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=278527768]
+tile_map_data = PackedByteArray("AAD8/wEAAAAAAAAAAAD+/wEAAAAAAAAAAAABAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAAGAAEAAAAAAAAAAAD5/wEAAAAAAAAAAAADAP//AAAAAAAAAAD//wMAAAAAAAAAAAD//wQAAAAAAAAAAAD//wUAAAAAAAAAAAD//wYAAAAAAAAAAAD//wgAAAAAAAAAAAD//wcAAAAAAAAAAAD//wkAAAAAAAAAAAD//woAAAAAAAAAAAD//wsAAAAAAAAAAAD9/w8AAAAAAAAAAAD+/w8AAAAAAAAAAAD//w8AAAAAAAAAAAAAAA8AAAAAAAAAAAABAA8AAAAAAAAAAAACAA8AAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAD9/wEAAAAAAAAAAAACAAEAAAAAAAAAAAD5/wIAAAAAAAAAAAD5/wMAAAAAAAAAAAD5/wQAAAAAAAAAAAD6/wQAAAAAAAAAAAD7/wQAAAAAAAAAAAD8/wQAAAAAAAAAAAD9/wQAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAADAAQAAAAAAAAAAAACAAQAAAAAAAAAAAD8////AAAAAAAAAAADAA4AAAAAAAAAAAADAA0AAAAAAAAAAAADAAwAAAAAAAAAAAACAAsAAAAAAAAAAAD8/w4AAAAAAAAAAAD8/w0AAAAAAAAAAAD8/wwAAAAAAAAAAAD9/wsAAAAAAAAAAAAEAAIAAAAAAAAAAAD7/wIAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAALAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAANAAEAAAAAAAAAAAANAAAAAAAAAAAAAAANAP//AAAAAAAAAAANAP7/AAAAAAAAAAANAP3/AAAAAAAAAAAQAAEAAAAAAAAAAAARAAEAAAAAAAAAAAASAAEAAAAAAAAAAAATAAEAAAAAAAAAAAAUAAEAAAAAAAAAAAAVAAEAAAAAAAAAAAAWAAEAAAAAAAAAAAAXAAEAAAAAAAAAAAAXAAAAAAAAAAAAAAAXAP//AAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAcAAAAAAAAAAAALAAcAAAAAAAAAAAAMAAcAAAAAAAAAAAANAAcAAAAAAAAAAAAOAAcAAAAAAAAAAAAPAAcAAAAAAAAAAAAQAAcAAAAAAAAAAAARAAcAAAAAAAAAAAATAAQAAAAAAAAAAAAUAAQAAAAAAAAAAAAUAAUAAAAAAAAAAAATAAUAAAAAAAAAAAAUAAIAAAAAAAAAAAAUAAMAAAAAAAAAAAANAPz/AAAAAAAAAAAQAPr/AAAAAAAAAAAPAPr/AAAAAAAAAAAOAPr/AAAAAAAAAAANAPr/AAAAAAAAAAANAPv/AAAAAAAAAAAXAP7/AAAAAAAAAAAWAP7/AAAAAAAAAAAVAP7/AAAAAAAAAAAUAP7/AAAAAAAAAAATAP7/AAAAAAAAAAASAP7/AAAAAAAAAAARAP7/AAAAAAAAAAAQAP7/AAAAAAAAAAAPAP//AAAAAAAAAAAPAAEAAAAAAAAAAAARAAAAAAAAAAAAAAATAP//AAAAAAAAAAAVAAAAAAAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAD3//j/AAAAAAAAAAD3//v/AAAAAAAAAAD5//n/AAAAAAAAAAD5//r/AAAAAAAAAAD5//v/AAAAAAAAAAAGAPn/AAAAAAAAAAAGAPr/AAAAAAAAAAAGAPv/AAAAAAAAAADu//j/AAAAAAAAAADu//z/AAAAAAAAAADv//j/AAAAAAAAAADv//z/AAAAAAAAAADw//j/AAAAAAAAAADw//z/AAAAAAAAAADx//j/AAAAAAAAAADx//z/AAAAAAAAAADy//j/AAAAAAAAAADy//z/AAAAAAAAAADz//j/AAAAAAAAAADz//z/AAAAAAAAAAD0//j/AAAAAAAAAAD0//z/AAAAAAAAAAD1//j/AAAAAAAAAAD1//r/AAAAAAAAAAD1//z/AAAAAAAAAAD2//j/AAAAAAAAAAD2//z/AAAAAAAAAAD3//n/AAAAAAAAAAD3//z/AAAAAAAAAAD4//j/AAAAAAAAAAD5//z/AAAAAAAAAAD6//n/AAAAAAAAAAD7//n/AAAAAAAAAAD7//v/AAAAAAAAAAD8//n/AAAAAAAAAAD8//z/AAAAAAAAAAD9//n/AAAAAAAAAAD9//z/AAAAAAAAAAD+//z/AAAAAAAAAAD///z/AAAAAAAAAAAAAPz/AAAAAAAAAAABAPz/AAAAAAAAAAACAPn/AAAAAAAAAAACAPz/AAAAAAAAAAADAPn/AAAAAAAAAAADAPz/AAAAAAAAAAAEAPn/AAAAAAAAAAAEAPv/AAAAAAAAAAAFAPn/AAAAAAAAAAAGAPz/AAAAAAAAAAD8//7/AAAAAAAAAAADAP7/AAAAAAAAAAD4//7/AAAAAAAAAAD4/wQAAAAAAAAAAAAAAAwAAAAAAAAAAAD//wwAAAAAAAAAAAD4/wUAAAAAAAAAAAD4/wYAAAAAAAAAAAD4/wcAAAAAAAAAAAD4/wgAAAAAAAAAAAD4/wkAAAAAAAAAAAD4/woAAAAAAAAAAAD4/wsAAAAAAAAAAAD4/wwAAAAAAAAAAAD4/w0AAAAAAAAAAAALAP//AAAAAAAAAAA=")
 tile_set = ExtResource("4_olg7q")
 
-[node name="Checkpoint" parent="." instance=ExtResource("8_b121j")]
+[node name="Checkpoint" parent="." unique_id=1387790745 instance=ExtResource("8_b121j")]
 position = Vector2(0, 61)
 
-[node name="Teleporter" parent="." instance=ExtResource("6_2r41h")]
+[node name="Teleporter" parent="." unique_id=1861663880 instance=ExtResource("6_2r41h")]
 position = Vector2(1, 2550)
 dest_position = Vector2(3667, -1419)
 gravity_dir = 1
 dest_scene = "uid://daxsanqg5svnk"
 
-[node name="Marker2D" type="Marker2D" parent="."]
+[node name="Marker2D" type="Marker2D" parent="." unique_id=81003152]
 position = Vector2(217, 2586)
+
+[node name="Brume" parent="." unique_id=970140694 instance=ExtResource("6_erssn")]
+position = Vector2(3320, -83)
+scale = Vector2(15, 12)
+
+[node name="GravityBlock" parent="." unique_id=1512304652 instance=ExtResource("7_ysqli")]
+position = Vector2(2791, 94)
+gravity_dir = 2
+
+[node name="GravityZone4" parent="." unique_id=947532754 instance=ExtResource("8_frsds")]
+position = Vector2(-2610, -990)
+scale = Vector2(12, 3)
+gravity_dir = 1
+
+[node name="Lazer" parent="." unique_id=402241332 instance=ExtResource("9_hgdgd")]
+position = Vector2(-3150, -1170)
+rotation = 1.5707964
+
+[node name="Lazer2" parent="." unique_id=1799740005 instance=ExtResource("9_hgdgd")]
+position = Vector2(-2430, -810)
+rotation = 1.5707964
+
+[node name="GravityBlock2" parent="." unique_id=107655834 instance=ExtResource("7_ysqli")]
+position = Vector2(-1530, -990)
+gravity_dir = 3
+
+[node name="GravityBlock3" parent="." unique_id=1943456641 instance=ExtResource("7_ysqli")]
+position = Vector2(-1710, 990)
+
+[node name="GravityBlock4" parent="." unique_id=1295257986 instance=ExtResource("7_ysqli")]
+position = Vector2(-1890, 990)
+
+[node name="GravityBlock5" parent="." unique_id=1110645105 instance=ExtResource("7_ysqli")]
+position = Vector2(-2070, 990)
+
+[node name="GravityBlock6" parent="." unique_id=777480259 instance=ExtResource("7_ysqli")]
+position = Vector2(-2250, 990)
+gravity_dir = 3
+
+[node name="GravityBlock12" parent="." unique_id=1350058261 instance=ExtResource("7_ysqli")]
+position = Vector2(-2250, 1170)
+gravity_dir = 3
+
+[node name="GravityBlock13" parent="." unique_id=964055377 instance=ExtResource("7_ysqli")]
+position = Vector2(-2070, 1350)
+gravity_dir = 3
+
+[node name="GravityBlock14" parent="." unique_id=1545457414 instance=ExtResource("7_ysqli")]
+position = Vector2(-2070, 1530)
+gravity_dir = 3
+
+[node name="GravityBlock15" parent="." unique_id=244932970 instance=ExtResource("7_ysqli")]
+position = Vector2(-2070, 1710)
+gravity_dir = 3
+
+[node name="GravityBlock16" parent="." unique_id=2083320265 instance=ExtResource("7_ysqli")]
+position = Vector2(-1890, 1710)
+gravity_dir = 3
+
+[node name="GravityBlock17" parent="." unique_id=1981894184 instance=ExtResource("7_ysqli")]
+position = Vector2(-1890, 1350)
+
+[node name="GravityBlock18" parent="." unique_id=1549478728 instance=ExtResource("7_ysqli")]
+position = Vector2(-1710, 1350)
+
+[node name="GravityBlock19" parent="." unique_id=586031132 instance=ExtResource("7_ysqli")]
+position = Vector2(-1710, 1530)
+
+[node name="GravityBlock20" parent="." unique_id=1856650808 instance=ExtResource("7_ysqli")]
+position = Vector2(-1710, 1710)
+
+[node name="GravityBlock7" parent="." unique_id=385066976 instance=ExtResource("7_ysqli")]
+position = Vector2(-2430, 990)
+
+[node name="GravityBlock10" parent="." unique_id=1679256867 instance=ExtResource("7_ysqli")]
+position = Vector2(-2610, 990)
+
+[node name="GravityBlock8" parent="." unique_id=490135647 instance=ExtResource("7_ysqli")]
+position = Vector2(-2250, 810)
+gravity_dir = 1
+
+[node name="GravityBlock9" parent="." unique_id=94510269 instance=ExtResource("7_ysqli")]
+position = Vector2(-2250, 630)
+gravity_dir = 1
+
+[node name="GravityBlock11" parent="." unique_id=916134974 instance=ExtResource("7_ysqli")]
+position = Vector2(-2430, 450)
+gravity_dir = 2
+
+[node name="CoinSwitch" parent="." unique_id=601354995 instance=ExtResource("10_hgdgd")]
+position = Vector2(-1956, 1529)
+rotation = 1.5707964
+gravity_dir = 3
+
+[node name="CoinSwitch2" parent="." unique_id=1553450183 instance=ExtResource("10_hgdgd")]
+position = Vector2(-2004, -999)
+rotation = 4.712389
+gravity_dir = 1
+
+[node name="CoinSwitch3" parent="." unique_id=1050153619 instance=ExtResource("10_hgdgd")]
+position = Vector2(3984, 93)
+rotation = 1.5707964
+gravity_dir = 3

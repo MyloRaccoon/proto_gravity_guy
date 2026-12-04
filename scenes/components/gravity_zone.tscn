@@ -1,22 +1,23 @@
-[gd_scene load_steps=4 format=3 uid="uid://vcuxtw3ql516"]
+[gd_scene format=3 uid="uid://vcuxtw3ql516"]
 
-[ext_resource type="Texture2D" uid="uid://chxo5y2bkagut" path="res://assets/GRAVITY_ZONE.png" id="1_ommba"]
+[ext_resource type="Texture2D" uid="uid://bqohc1wpv6foh" path="res://assets/ITEMS/GRAVITY_ZONE.png" id="1_ommba"]
 [ext_resource type="Script" uid="uid://chdertkvrwrru" path="res://scripts/gravity_zone.gd" id="1_x67g0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x67g0"]
 size = Vector2(180, 180)
 
-[node name="GravityZone" type="Area2D"]
+[node name="GravityZone" type="Area2D" unique_id=947532754]
+z_index = -1
 script = ExtResource("1_x67g0")
 
-[node name="Sprite2D" type="Polygon2D" parent="."]
+[node name="Sprite2D" type="Polygon2D" parent="." unique_id=370448620]
 texture_repeat = 2
 texture = ExtResource("1_ommba")
 polygon = PackedVector2Array(-90, -90, -90, 90, 90, 90, 90, -90)
 uv = PackedVector2Array(0, 0, 0, 180, 180, 180, 180, 0)
 polygons = [PackedInt32Array(0, 1, 2, 3)]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=410802435]
 shape = SubResource("RectangleShape2D_x67g0")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

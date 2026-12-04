@@ -1,6 +1,6 @@
-[gd_scene load_steps=12 format=3 uid="uid://dbku3afo2bbb2"]
+[gd_scene format=3 uid="uid://dbku3afo2bbb2"]
 
-[ext_resource type="Texture2D" uid="uid://ddvshpykdtk53" path="res://assets/TRIANGLE.png" id="1_86sby"]
+[ext_resource type="Texture2D" uid="uid://bs73jtrgufkyf" path="res://assets/triangle1/TRIANGLE.png" id="1_86sby"]
 [ext_resource type="Script" uid="uid://b3x0m81whwqe5" path="res://scripts/triangle_guy_1.gd" id="1_v4wvv"]
 [ext_resource type="Texture2D" uid="uid://c5nqc73t4n064" path="res://assets/triangle1/TRIANGLE1_head.png" id="3_widbt"]
 [ext_resource type="Texture2D" uid="uid://dycc05a2negti" path="res://assets/triangle1/TRIANGLE1_body.png" id="4_kh8wi"]

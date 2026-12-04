@@ -1,8 +1,8 @@
-[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://d0l2o8bjcyp0l"]
+[gd_resource type="TileSet" format=3 uid="uid://d0l2o8bjcyp0l"]
 
-[ext_resource type="Texture2D" uid="uid://bcs3yaa8ws7dq" path="res://assets/BLOCK.png" id="1_lwgwv"]
+[ext_resource type="Texture2D" uid="uid://c5ln28vj3a6f" path="res://assets/ITEMS/BLOCK.png" id="1_lwgwv"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u52ul"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t41nh"]
 texture = ExtResource("1_lwgwv")
 texture_region_size = Vector2i(180, 180)
 0:0/0 = 0
@@ -11,4 +11,4 @@ texture_region_size = Vector2i(180, 180)
 [resource]
 tile_size = Vector2i(180, 180)
 physics_layer_0/collision_layer = 1
-sources/2 = SubResource("TileSetAtlasSource_u52ul")
+sources/0 = SubResource("TileSetAtlasSource_t41nh")
