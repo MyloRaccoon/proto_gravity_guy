@@ -32,8 +32,3 @@ func _on_body_entered(body: Node2D) -> void:
 		state = States.ENABLING
 		Global.last_check_point = position
 		Global.last_check_point_dir = gravity_dir
-		#Global.checkpoints.append(id)
-
-func _ready() -> void:
-	if id in Global.checkpoints:
-		enable()

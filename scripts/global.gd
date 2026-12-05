@@ -15,7 +15,6 @@ var last_check_point
 var last_check_point_dir
 
 var coin_tscn = preload("res://scenes/coin.tscn")
-var checkpoints = []
 var coin_switchs = []
 
 func add_coin(index):

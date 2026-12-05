@@ -20,8 +20,9 @@ const SwitchDir = Global.Direction
 @export var gravity_dir: GravityDir
 @export var switch_dir: SwitchDir
 
-var gravity_rotating = false
-var can_rotate_gravity = true
+var gravity_rotating := false
+var can_rotate_gravity := true
+var just_finished_rotating := false
 var rot_goal = 0
 var jump_frame = 0
 var jumping = false
@@ -58,33 +59,35 @@ func _physics_process(_delta: float) -> void:
 				if rotation_degrees <= rot_goal:
 					rotation_degrees = rot_goal
 					gravity_rotating = false
+					just_finished_rotating = true
 			SwitchDir.RIGHT: 
 				rotation_degrees += 5
 				if rotation_degrees >= rot_goal:
 					rotation_degrees = rot_goal
 					gravity_rotating = false
+					just_finished_rotating = true
+		return
 	
-	if not is_on_floor():
+	if not is_on_floor() or just_finished_rotating:
 		apply_gravity()
-	
-	if is_on_floor() and (not gravity_rotating):
+	else:
 		can_rotate_gravity = true
+	
 	if is_in_brume():
 		can_rotate_gravity = false
 	
-	if not gravity_rotating:
-		if jumping:
-			if Input.is_action_pressed("jump") and jump_frame < MAX_JUMP_FRAME:
-				jump_frame += 1
-				apply_jump()
-			else:
-				jumping = false
-		
-		move()
+	if jumping:
+		if Input.is_action_pressed("jump") and jump_frame < MAX_JUMP_FRAME and not is_on_ceiling():
+			jump_frame += 1
+			apply_jump()
+		else:
+			jumping = false
 	
+	move()
 	clamp_velocity()
-	
 	move_and_slide()
+	
+	just_finished_rotating = false
 
 func _process(_delta: float) -> void:
 	if dying:

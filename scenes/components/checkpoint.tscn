@@ -7,17 +7,17 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yyywg"]
 size = Vector2(102, 238)
 
-[node name="Checkpoint" type="Area2D"]
+[node name="Checkpoint" type="Area2D" unique_id=683190475]
 script = ExtResource("1_vsimk")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=418868593]
 shape = SubResource("RectangleShape2D_yyywg")
 
-[node name="flag_spr" type="Sprite2D" parent="."]
+[node name="flag_spr" type="Sprite2D" parent="." unique_id=753484556]
 position = Vector2(3, -90)
 texture = ExtResource("1_ywqth")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=232825657]
 texture = ExtResource("1_yyywg")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

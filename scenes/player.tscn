@@ -65,7 +65,7 @@ jump_rot = 135
 fall_rot = -145
 
 [node name="CoyoteeTimer" type="Timer" parent="." unique_id=674803824]
-wait_time = 0.2
+wait_time = 0.1
 
 [node name="hitBox" type="Area2D" parent="." unique_id=1068823803 groups=["player_hitbox"]]
 

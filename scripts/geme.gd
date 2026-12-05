@@ -10,7 +10,7 @@ func switch_active(boolean: bool) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player and is_active:
-		body.can_switch = true
+		body.can_rotate_gravity = true
 		switch_active(false)
 		timer.start()
 
