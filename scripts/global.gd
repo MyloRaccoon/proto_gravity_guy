@@ -19,6 +19,9 @@ var coin_switchs = []
 
 var hubTeleporter = false
 
+var timer: float = 0.0
+var timer_runnig = true
+
 func add_coin(index):
 	var coin: Coin = coin_tscn.instantiate()
 	coin.target = player
@@ -47,6 +50,10 @@ func get_save_file(save_name: String):
 	if ResourceLoader.exists(path):
 		return ResourceLoader.load(path)
 
+func _process(delta: float) -> void:
+	if timer_runnig:
+		await get_tree().create_timer(0.1).timeout
+		timer += 0.1
 
 func _on_node_added(node):
 	if node == get_tree().current_scene:
