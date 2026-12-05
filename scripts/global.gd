@@ -49,6 +49,7 @@ func load_player(position: Vector2, gravity_dir: Cardinal):
 	player = player_tcsn.instantiate()
 	player.position = position
 	player.set_gravity(gravity_dir)
+	player.velocity = Vector2.ZERO
 	get_tree().current_scene.add_child(player)
 
 func _ready() -> void:

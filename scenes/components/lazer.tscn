@@ -6,13 +6,13 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_14yh8"]
 size = Vector2(406, 42)
 
-[node name="Lazer" type="Area2D"]
+[node name="Lazer" type="Area2D" unique_id=1623783869]
 script = ExtResource("1_14yh8")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=109003107]
 shape = SubResource("RectangleShape2D_14yh8")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=256738789]
 texture = ExtResource("1_ojbhb")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

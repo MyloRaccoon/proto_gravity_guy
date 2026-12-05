@@ -30,7 +30,7 @@ position = Vector2(1, -1379)
 
 [node name="Teleporter" parent="." unique_id=1861663880 instance=ExtResource("6_2r41h")]
 position = Vector2(1, 2550)
-dest_position = Vector2(3667, -1419)
+dest_position = Vector2(3667, -1865)
 gravity_dir = 1
 dest_scene = "uid://daxsanqg5svnk"
 
@@ -44,6 +44,9 @@ scale = Vector2(15, 12)
 [node name="GravityBlock" parent="." unique_id=1512304652 instance=ExtResource("7_ysqli")]
 position = Vector2(2791, 94)
 gravity_dir = 2
+
+[node name="GravityBlock23" parent="." unique_id=516681977 instance=ExtResource("7_ysqli")]
+position = Vector2(2970, 90)
 
 [node name="GravityZone4" parent="." unique_id=947532754 instance=ExtResource("8_frsds")]
 position = Vector2(-1890, -1350)

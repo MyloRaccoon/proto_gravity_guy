@@ -1,21 +1,21 @@
 extends CharacterBody2D
 class_name Player
 
-@onready var sprite = $sprite
-@onready var spr_body = $sprite/Body
-@onready var spr_rleg = $sprite/R_Leg
-@onready var spr_lleg = $sprite/L_Leg
-@onready var coyotee_timer = $CoyoteeTimer
-@onready var collision = $CollisionShape2D
+@onready var sprite := $sprite
+@onready var spr_body := $sprite/Body
+@onready var spr_rleg := $sprite/R_Leg
+@onready var spr_lleg := $sprite/L_Leg
+@onready var coyotee_timer := $CoyoteeTimer
+@onready var collision := $CollisionShape2D
 
-const SPEED = 1000
-const GRAVITY = 50
-const JUMP_SPEED = 1000
-const MAX_VELOCITY = 2600
-const MAX_JUMP_FRAME = 20
+const SPEED := 1000
+const GRAVITY := 50
+const JUMP_SPEED := 1000
+const MAX_VELOCITY := 2600
+const MAX_JUMP_FRAME := 20
 
-const GravityDir = Global.Cardinal
-const SwitchDir = Global.Direction
+const GravityDir := Global.Cardinal
+const SwitchDir := Global.Direction
 
 @export var gravity_dir: GravityDir
 @export var switch_dir: SwitchDir
@@ -23,17 +23,19 @@ const SwitchDir = Global.Direction
 var gravity_rotating := false
 var can_rotate_gravity := true
 var just_finished_rotating := false
-var rot_goal = 0
-var jump_frame = 0
-var jumping = false
-var walking = 0
-var brumes = 0
-var last_is_on_floor = false
-var coyotee_time = false
+var rot_goal := 0
+var jump_frame := 0
+var jumping := false
+var walking := 0
+var brumes := 0
+var last_is_on_floor := false
+var coyotee_time := false
 
-var in_tp = false
-var tp_pos = Vector2.ZERO
-var pos_before_tp = Vector2.ZERO
+var in_tp := false
+var tp_pos := Vector2.ZERO
+var pos_before_tp := Vector2.ZERO
+
+var can_play: bool = true
 
 var dying = false
 
@@ -41,8 +43,11 @@ func is_in_brume() -> bool:
 	return brumes > 0
 
 func _physics_process(_delta: float) -> void:
+	if not can_play:
+		return
 	
 	if in_tp or dying:
+		velocity = Vector2.ZERO
 		return
 	
 	if last_is_on_floor != is_on_floor():
@@ -139,6 +144,12 @@ func _process(_delta: float) -> void:
 		
 
 func _input(event: InputEvent) -> void:
+	if not can_play:
+		return
+	
+	if in_tp or dying:
+		return
+
 	if event.is_action_pressed("switch") and can_rotate_gravity:
 		start_gravity_rotation()
 	if event.is_action_pressed("jump") and (is_on_floor() or coyotee_time) and not gravity_rotating:
