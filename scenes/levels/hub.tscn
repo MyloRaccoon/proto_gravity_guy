@@ -11,9 +11,14 @@
 [ext_resource type="PackedScene" uid="uid://bbw3oj5rq8prw" path="res://scenes/components/lazer.tscn" id="9_hgdgd"]
 [ext_resource type="PackedScene" uid="uid://bhesbxxsbandl" path="res://scenes/components/coin_switch.tscn" id="10_hgdgd"]
 [ext_resource type="PackedScene" uid="uid://be1t6yi58mo4u" path="res://scenes/components/geme.tscn" id="11_x0xvm"]
+[ext_resource type="Script" uid="uid://cqxfgc0fegl8u" path="res://scripts/hub_teleport_area.gd" id="12_pu6vg"]
+[ext_resource type="Texture2D" uid="uid://d33w2dtaopm3g" path="res://assets/ITEMS/COIN.png" id="13_lo7ou"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ppgk2"]
 size = Vector2(14580, 15660)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_il7ns"]
+size = Vector2(1712, 1684)
 
 [node name="Hub" type="CollisionShape2D" unique_id=692686133]
 position = Vector2(630, 630)
@@ -35,7 +40,7 @@ gravity_dir = 1
 dest_scene = "uid://daxsanqg5svnk"
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=81003152]
-position = Vector2(217, 2586)
+position = Vector2(0, 270)
 
 [node name="Brume" parent="." unique_id=970140694 instance=ExtResource("6_erssn")]
 position = Vector2(3320, -83)
@@ -68,6 +73,18 @@ position = Vector2(-3510, -1350)
 scale = Vector2(3, 3)
 gravity_dir = 1
 
+[node name="GravityZone8" parent="." unique_id=89565798 instance=ExtResource("8_frsds")]
+position = Vector2(-1350, -1530)
+gravity_dir = 3
+
+[node name="GravityZone9" parent="." unique_id=107343601 instance=ExtResource("8_frsds")]
+position = Vector2(-1350, -1350)
+gravity_dir = 3
+
+[node name="GravityZone10" parent="." unique_id=1777680121 instance=ExtResource("8_frsds")]
+position = Vector2(-1350, -1170)
+gravity_dir = 3
+
 [node name="Lazer" parent="." unique_id=402241332 instance=ExtResource("9_hgdgd")]
 position = Vector2(-3150, -1530)
 rotation = 1.5707964
@@ -81,70 +98,73 @@ position = Vector2(-1530, -1350)
 gravity_dir = 3
 
 [node name="GravityBlock3" parent="." unique_id=1943456641 instance=ExtResource("7_ysqli")]
-position = Vector2(-1710, 990)
+position = Vector2(-1710, 630)
 
 [node name="GravityBlock4" parent="." unique_id=1295257986 instance=ExtResource("7_ysqli")]
-position = Vector2(-1890, 990)
+position = Vector2(-1890, 630)
+
+[node name="GravityBlock24" parent="." unique_id=2041840604 instance=ExtResource("7_ysqli")]
+position = Vector2(-1710, 90)
 
 [node name="GravityBlock5" parent="." unique_id=1110645105 instance=ExtResource("7_ysqli")]
-position = Vector2(-2070, 990)
+position = Vector2(-2070, 630)
 
 [node name="GravityBlock6" parent="." unique_id=777480259 instance=ExtResource("7_ysqli")]
-position = Vector2(-2250, 990)
+position = Vector2(-2250, 630)
 gravity_dir = 3
 
 [node name="GravityBlock12" parent="." unique_id=1350058261 instance=ExtResource("7_ysqli")]
-position = Vector2(-2250, 1170)
+position = Vector2(-2250, 810)
 gravity_dir = 3
 
 [node name="GravityBlock13" parent="." unique_id=964055377 instance=ExtResource("7_ysqli")]
-position = Vector2(-2070, 1350)
+position = Vector2(-2070, 990)
 gravity_dir = 3
 
 [node name="GravityBlock14" parent="." unique_id=1545457414 instance=ExtResource("7_ysqli")]
-position = Vector2(-2070, 1530)
+position = Vector2(-2070, 1170)
 gravity_dir = 3
 
 [node name="GravityBlock15" parent="." unique_id=244932970 instance=ExtResource("7_ysqli")]
-position = Vector2(-2070, 1710)
+position = Vector2(-2070, 1350)
 gravity_dir = 3
 
 [node name="GravityBlock16" parent="." unique_id=2083320265 instance=ExtResource("7_ysqli")]
-position = Vector2(-1890, 1710)
+position = Vector2(-1890, 1350)
 gravity_dir = 3
 
 [node name="GravityBlock17" parent="." unique_id=1981894184 instance=ExtResource("7_ysqli")]
-position = Vector2(-1890, 1350)
+position = Vector2(-1890, 990)
 
 [node name="GravityBlock18" parent="." unique_id=1549478728 instance=ExtResource("7_ysqli")]
-position = Vector2(-1710, 1350)
+position = Vector2(-1710, 990)
 
 [node name="GravityBlock19" parent="." unique_id=586031132 instance=ExtResource("7_ysqli")]
-position = Vector2(-1710, 1530)
+position = Vector2(-1710, 1170)
 
 [node name="GravityBlock20" parent="." unique_id=1856650808 instance=ExtResource("7_ysqli")]
-position = Vector2(-1710, 1710)
+position = Vector2(-1710, 1350)
 
 [node name="GravityBlock7" parent="." unique_id=385066976 instance=ExtResource("7_ysqli")]
-position = Vector2(-2430, 990)
+position = Vector2(-2430, 630)
 
 [node name="GravityBlock10" parent="." unique_id=1679256867 instance=ExtResource("7_ysqli")]
-position = Vector2(-2610, 990)
+position = Vector2(-2610, 630)
 
 [node name="GravityBlock8" parent="." unique_id=490135647 instance=ExtResource("7_ysqli")]
-position = Vector2(-2250, 810)
+position = Vector2(-2250, 450)
 gravity_dir = 1
 
 [node name="GravityBlock9" parent="." unique_id=94510269 instance=ExtResource("7_ysqli")]
-position = Vector2(-2250, 630)
+position = Vector2(-2250, 270)
 gravity_dir = 1
 
 [node name="GravityBlock11" parent="." unique_id=916134974 instance=ExtResource("7_ysqli")]
-position = Vector2(-2430, 450)
+position = Vector2(-2430, 90)
 gravity_dir = 2
 
 [node name="CoinSwitch" parent="." unique_id=601354995 instance=ExtResource("10_hgdgd")]
-position = Vector2(-1956, 1529)
+position = Vector2(-1956, 1170)
 rotation = 1.5707964
 gravity_dir = 3
 
@@ -215,6 +235,10 @@ gravity_dir = 2
 position = Vector2(-810, -2070)
 scale = Vector2(5, 5)
 
+[node name="GravityZone3" parent="." unique_id=1317461686 instance=ExtResource("8_frsds")]
+position = Vector2(-1710, -2250)
+scale = Vector2(5, 5)
+
 [node name="GravityBlock21" parent="." unique_id=250449813 instance=ExtResource("7_ysqli")]
 position = Vector2(180, -2520)
 gravity_dir = 1
@@ -222,3 +246,39 @@ gravity_dir = 1
 [node name="GravityBlock22" parent="." unique_id=1859288690 instance=ExtResource("7_ysqli")]
 position = Vector2(-180, -2520)
 gravity_dir = 1
+
+[node name="Teleporter2" parent="." unique_id=364317914 instance=ExtResource("6_2r41h")]
+position = Vector2(0, -360)
+scale = Vector2(3, 3)
+dest_position = Vector2(0, 450)
+enabled = false
+dest_scene = "uid://bodkjndal4qno"
+
+[node name="HubTeleportArea" type="Area2D" parent="." unique_id=1606111157]
+position = Vector2(0, -360)
+script = ExtResource("12_pu6vg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HubTeleportArea" unique_id=2133072825]
+shape = SubResource("RectangleShape2D_il7ns")
+
+[node name="CoinSlot" type="Sprite2D" parent="." unique_id=852689632]
+modulate = Color(0.46666667, 0.46666667, 0.46666667, 0.2784314)
+position = Vector2(-360, -720)
+texture = ExtResource("13_lo7ou")
+
+[node name="CoinSlot2" type="Sprite2D" parent="." unique_id=95903360]
+modulate = Color(0.46666667, 0.46666667, 0.46666667, 0.2784314)
+position = Vector2(360, -720)
+texture = ExtResource("13_lo7ou")
+
+[node name="CoinSlot3" type="Sprite2D" parent="." unique_id=1433011971]
+modulate = Color(0.46666667, 0.46666667, 0.46666667, 0.2784314)
+position = Vector2(-360, 0)
+texture = ExtResource("13_lo7ou")
+
+[node name="CoinSlot4" type="Sprite2D" parent="." unique_id=1155422087]
+modulate = Color(0.46666667, 0.46666667, 0.46666667, 0.2784314)
+position = Vector2(360, 0)
+texture = ExtResource("13_lo7ou")
+
+[connection signal="body_entered" from="HubTeleportArea" to="HubTeleportArea" method="_on_body_entered"]

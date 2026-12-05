@@ -7,6 +7,7 @@ class_name Player
 @onready var spr_lleg := $sprite/L_Leg
 @onready var coyotee_timer := $CoyoteeTimer
 @onready var collision := $CollisionShape2D
+@onready var camera_2d: Camera = $Camera2D
 
 const SPEED := 1000
 const GRAVITY := 50

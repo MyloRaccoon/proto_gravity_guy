@@ -7,6 +7,7 @@
 size = Vector2(100, 100)
 
 [node name="Brume" type="Area2D" unique_id=829918106]
+z_index = 1
 script = ExtResource("1_4wtxt")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1670216739]

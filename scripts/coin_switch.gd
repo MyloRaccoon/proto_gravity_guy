@@ -15,6 +15,5 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		if body.gravity_dir == gravity_dir and not name in Global.coin_switchs:
 			off.hide()
-			collision_shape_2d_2.disabled = true
 			Global.coin_switchs.append(name)
 			Global.add_coin(Global.coin_switchs.size())

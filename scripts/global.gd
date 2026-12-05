@@ -17,11 +17,20 @@ var last_check_point_dir
 var coin_tscn = preload("res://scenes/coin.tscn")
 var coin_switchs = []
 
+var hubTeleporter = false
+
 func add_coin(index):
 	var coin: Coin = coin_tscn.instantiate()
 	coin.target = player
 	coin.index = index
 	get_tree().current_scene.add_child(coin)
+
+func get_coins() -> Array[Coin]:
+	var res: Array[Coin] = []
+	for child in get_tree().current_scene.get_children():
+		if child is Coin:
+			res.append(child)
+	return res
 
 var save_files = {
 	'A': Save.new('A'),
@@ -77,5 +86,6 @@ func tp(position: Vector2, gravity_dir: Cardinal, scene):
 	await changed_zone
 	load_player(position, gravity_dir)
 	await trans_in()
-	for i in range(coin_switchs.size()):
-		add_coin(i+1)
+	if not Global.hubTeleporter:
+		for i in range(coin_switchs.size()):
+			add_coin(i+1)

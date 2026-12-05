@@ -1,0 +1,39 @@
+[gd_scene format=4 uid="uid://bodkjndal4qno"]
+
+[ext_resource type="Script" uid="uid://uklsp4i2p0is" path="res://scripts/map.gd" id="1_64olc"]
+[ext_resource type="Texture2D" uid="uid://be3euajhejouj" path="res://assets/DECO/BG.png" id="2_a015d"]
+[ext_resource type="TileSet" uid="uid://d0l2o8bjcyp0l" path="res://resources/tilemap.tres" id="2_qpbri"]
+[ext_resource type="PackedScene" uid="uid://buk1v53q6nebn" path="res://scenes/components/teleporter.tscn" id="3_qpbri"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xn75b"]
+size = Vector2(10080, 10080)
+
+[sub_resource type="LabelSettings" id="LabelSettings_il7ns"]
+font_size = 50
+
+[node name="EndMap" type="CollisionShape2D" unique_id=1944515478]
+position = Vector2(720, 720)
+shape = SubResource("RectangleShape2D_xn75b")
+script = ExtResource("1_64olc")
+background = ExtResource("2_a015d")
+metadata/_custom_type_script = "uid://uklsp4i2p0is"
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1968599848]
+tile_map_data = PackedByteArray("AAABAAMAAAAAAAAAAAAAAAMAAAAAAAAAAAD//wMAAAAAAAAAAAD+/wMAAAAAAAAAAAADAAEAAAAAAAAAAAADAAAAAAAAAAAAAAADAP//AAAAAAAAAAADAP7/AAAAAAAAAAD8/wEAAAAAAAAAAAD8/wAAAAAAAAAAAAD8////AAAAAAAAAAD8//7/AAAAAAAAAAD+//z/AAAAAAAAAAD///z/AAAAAAAAAAAAAPz/AAAAAAAAAAABAPz/AAAAAAAAAAD7//v/AAAAAAAAAAD5//z/AAAAAAAAAAD5//v/AAAAAAAAAAD7//n/AAAAAAAAAAD8//n/AAAAAAAAAAD5//3/AAAAAAAAAAD9//n/AAAAAAAAAAAEAPv/AAAAAAAAAAADAPn/AAAAAAAAAAAEAPn/AAAAAAAAAAACAPn/AAAAAAAAAAAGAPv/AAAAAAAAAAAGAPz/AAAAAAAAAAAGAP3/AAAAAAAAAAAEAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAIAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAACAAYAAAAAAAAAAAD7/wQAAAAAAAAAAAD7/wYAAAAAAAAAAAD8/wYAAAAAAAAAAAD9/wYAAAAAAAAAAAD5/wQAAAAAAAAAAAD5/wMAAAAAAAAAAAD5/wIAAAAAAAAAAAD2////AAAAAAAAAAD2/wAAAAAAAAAAAAD3/wEAAAAAAAAAAAD3//7/AAAAAAAAAAAIAP7/AAAAAAAAAAAIAAEAAAAAAAAAAAAJAP//AAAAAAAAAAAJAAAAAAAAAAAAAAD+//f/AAAAAAAAAAABAPf/AAAAAAAAAAD///b/AAAAAAAAAAAAAPb/AAAAAAAAAAD+/wgAAAAAAAAAAAABAAgAAAAAAAAAAAD//wkAAAAAAAAAAAAAAAkAAAAAAAAAAAD4/wcAAAAAAAAAAAD2/wcAAAAAAAAAAAD4/wkAAAAAAAAAAAD2/wkAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAHAPj/AAAAAAAAAAAHAPb/AAAAAAAAAAAJAPb/AAAAAAAAAAAJAPj/AAAAAAAAAAD4//j/AAAAAAAAAAD2//j/AAAAAAAAAAD2//b/AAAAAAAAAAD4//b/AAAAAAAAAAAJAAcAAAAAAAAAAAA=")
+tile_set = ExtResource("2_qpbri")
+
+[node name="Label" type="Label" parent="." unique_id=1842472636]
+offset_left = -337.0
+offset_top = 288.0
+offset_right = 381.0
+offset_bottom = 357.0
+text = "This demo ends here thanks "
+label_settings = SubResource("LabelSettings_il7ns")
+
+[node name="Teleporter" parent="." unique_id=364317914 instance=ExtResource("3_qpbri")]
+scale = Vector2(2, 2)
+dest_position = Vector2(0, 270)
+dest_scene = "uid://cuy73oxuq3jaq"
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1470525157]
+position = Vector2(0, 450)
