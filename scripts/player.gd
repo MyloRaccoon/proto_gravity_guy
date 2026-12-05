@@ -13,7 +13,7 @@ const SPEED := 1000
 const GRAVITY := 50
 const JUMP_SPEED := 1000
 const MAX_VELOCITY := 2600
-const MAX_JUMP_FRAME := 20
+const MAX_JUMP_FRAME := 15
 
 const GravityDir := Global.Cardinal
 const SwitchDir := Global.Direction
