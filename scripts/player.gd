@@ -44,6 +44,7 @@ func is_in_brume() -> bool:
 	return brumes > 0
 
 func _physics_process(_delta: float) -> void:
+	
 	if not can_play:
 		return
 	
@@ -74,7 +75,7 @@ func _physics_process(_delta: float) -> void:
 					just_finished_rotating = true
 		return
 	
-	if not is_on_floor() or just_finished_rotating:
+	if not has_ground() or just_finished_rotating:
 		apply_gravity()
 	else:
 		can_rotate_gravity = true
@@ -143,6 +144,16 @@ func _process(_delta: float) -> void:
 		position += (tp_pos - pos_before_tp).normalized()
 		sprite.scale -= Vector2(.01, .01)
 		
+
+# replacing is_on_floor 'cause it's broke when rotating or something idk
+func has_ground() -> bool:
+	var dir := Vector2.ZERO
+	match gravity_dir:
+		GravityDir.S: dir = Vector2.DOWN
+		GravityDir.E: dir = Vector2.RIGHT
+		GravityDir.N: dir = Vector2.UP
+		GravityDir.W: dir = Vector2.LEFT
+	return test_move(global_transform, dir * 2.0)
 
 func _input(event: InputEvent) -> void:
 	if not can_play:
