@@ -23,6 +23,10 @@ config/icon="uid://d1xit4g762tiv"
 
 Global="*res://scripts/global.gd"
 
+[display]
+
+window/size/resizable=false
+
 [global_group]
 
 player_hitbox=""

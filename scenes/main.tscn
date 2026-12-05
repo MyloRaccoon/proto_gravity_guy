@@ -1,7 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://d4anbopymclja"]
+[gd_scene format=3 uid="uid://bocoku2hdpjjb"]
 
-[ext_resource type="PackedScene" uid="uid://cuy73oxuq3jaq" path="res://scenes/level.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://cuy73oxuq3jaq" path="res://scenes/levels/hub.tscn" id="2_sugp2"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=742613095]
 
-[node name="Level" parent="." instance=ExtResource("2_sugp2")]
+[node name="Level" parent="." unique_id=185103206 instance=ExtResource("2_sugp2")]
