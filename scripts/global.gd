@@ -62,6 +62,8 @@ func _on_node_added(node):
 func load_player(position: Vector2, gravity_dir: Cardinal):
 	last_check_point = position
 	last_check_point_dir = gravity_dir
+	if player:
+		player.queue_free()
 	player = player_tcsn.instantiate()
 	player.position = position
 	player.set_gravity(gravity_dir)

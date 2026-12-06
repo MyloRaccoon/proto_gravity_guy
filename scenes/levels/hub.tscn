@@ -52,7 +52,7 @@ position = Vector2(3427.9998, -80)
 scale = Vector2(17, 12)
 
 [node name="GravityBlock" parent="." unique_id=1512304652 instance=ExtResource("7_ysqli")]
-position = Vector2(2791, 94)
+position = Vector2(2790, 90)
 gravity_dir = 2
 
 [node name="GravityBlock23" parent="." unique_id=516681977 instance=ExtResource("7_ysqli")]

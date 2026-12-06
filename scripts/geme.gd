@@ -9,7 +9,7 @@ func switch_active(boolean: bool) -> void:
 	modulate = Color("ffffffff") if is_active else Color("3535354d")
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is Player and is_active and not body.can_rotate_gravity:
+	if body is Player and is_active:
 		body.can_rotate_gravity = true
 		switch_active(false)
 		timer.start()

@@ -27,7 +27,7 @@ var just_finished_rotating := false
 var rot_goal := 0
 var jump_frame := 0
 var jumping := false
-var walking := 0
+var walking := 0.0
 var brumes := 0
 var last_is_on_floor := false
 var coyotee_time := false
@@ -166,6 +166,8 @@ func _input(event: InputEvent) -> void:
 		start_gravity_rotation()
 	if event.is_action_pressed("jump") and (is_on_floor() or coyotee_time) and not gravity_rotating:
 		jump()
+	if event.is_action_pressed("kys"):
+		kill()
 
 func clamp_velocity():
 	if velocity.x > MAX_VELOCITY:
