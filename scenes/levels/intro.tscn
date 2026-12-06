@@ -176,7 +176,7 @@ offset_right = -91.0
 offset_bottom = -91.0
 grow_horizontal = 2
 grow_vertical = 2
-text = ""
+text = "\\/"
 label_settings = SubResource("LabelSettings_bu1yb")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -197,7 +197,7 @@ offset_right = -91.0
 offset_bottom = -91.0
 grow_horizontal = 2
 grow_vertical = 2
-text = ""
+text = "/\\"
 label_settings = SubResource("LabelSettings_bu1yb")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -218,7 +218,7 @@ offset_right = -91.0
 offset_bottom = -91.0
 grow_horizontal = 2
 grow_vertical = 2
-text = ""
+text = ">"
 label_settings = SubResource("LabelSettings_bu1yb")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -239,7 +239,7 @@ offset_right = -91.0
 offset_bottom = -91.0
 grow_horizontal = 2
 grow_vertical = 2
-text = ""
+text = "<"
 label_settings = SubResource("LabelSettings_bu1yb")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -252,6 +252,35 @@ offset_right = 1461.0
 offset_bottom = 133.00008
 text = "GO !!"
 label_settings = SubResource("LabelSettings_0naf5")
+
+[node name="lbl_kys" type="Label" parent="Tutorial/gioeru" unique_id=1013965642]
+offset_left = -330.0
+offset_top = -171.00002
+offset_right = -24.0
+offset_bottom = -30.000015
+text = "Kill yourself"
+label_settings = SubResource("LabelSettings_0naf5")
+
+[node name="KeyKys" type="Sprite2D" parent="Tutorial/gioeru" unique_id=1780799857]
+position = Vector2(-178, -24.000015)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_wfs7u")
+
+[node name="Label" type="Label" parent="Tutorial/gioeru/KeyKys" unique_id=1375010636]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -91.0
+offset_top = -91.0
+offset_right = -91.0
+offset_bottom = -91.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "R"
+label_settings = SubResource("LabelSettings_bu1yb")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Teleporter" parent="." unique_id=861966812 instance=ExtResource("6_es01l")]
 position = Vector2(3604, -2069)
