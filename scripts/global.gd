@@ -50,10 +50,8 @@ func get_save_file(save_name: String):
 	if ResourceLoader.exists(path):
 		return ResourceLoader.load(path)
 
-func _process(_delta: float) -> void:
-	if timer_runnig:
-		await get_tree().create_timer(0.1).timeout
-		timer += 0.1
+func _process(delta: float) -> void:
+	timer += delta
 
 func _on_node_added(node):
 	if node == get_tree().current_scene:
