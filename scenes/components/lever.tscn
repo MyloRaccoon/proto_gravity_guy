@@ -1,23 +1,23 @@
-[gd_scene load_steps=5 format=3 uid="uid://dm841u0lygjjm"]
+[gd_scene format=3 uid="uid://dm841u0lygjjm"]
 
 [ext_resource type="Script" uid="uid://ds0t17n3484dq" path="res://scripts/lever.gd" id="1_1btnt"]
-[ext_resource type="Texture2D" uid="uid://ctrusk1vf088m" path="res://assets/LEVERBAR.png" id="2_7uavd"]
-[ext_resource type="Texture2D" uid="uid://b0vhwdgc1t54y" path="res://assets/LEVERBASE.png" id="3_soi7j"]
+[ext_resource type="Texture2D" uid="uid://cjdcflto2ere8" path="res://assets/ITEMS/LEVERBAR.png" id="2_gl814"]
+[ext_resource type="Texture2D" uid="uid://2cdvx3bfcrp2" path="res://assets/ITEMS/LEVERBASE.png" id="3_soi7j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7uavd"]
 size = Vector2(80, 104)
 
-[node name="Lever" type="Area2D"]
+[node name="Lever" type="Area2D" unique_id=815355139]
 script = ExtResource("1_1btnt")
 
-[node name="bar" type="Sprite2D" parent="."]
+[node name="bar" type="Sprite2D" parent="." unique_id=2125133778]
 position = Vector2(-40, -39)
-texture = ExtResource("2_7uavd")
+texture = ExtResource("2_gl814")
 
-[node name="base" type="Sprite2D" parent="."]
+[node name="base" type="Sprite2D" parent="." unique_id=272112973]
 texture = ExtResource("3_soi7j")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1644942586]
 position = Vector2(0, -39)
 shape = SubResource("RectangleShape2D_7uavd")
 

@@ -31,7 +31,7 @@ func enable(speed = 1.0):
 
 func _on_body_entered(body: Node2D) -> void:
 	if not enabled: return 
-	if body is Player:
+	if body is Player and not body.in_tp:
 		body.pos_before_tp = body.position
 		body.tp_pos = position
 		body.in_tp = true

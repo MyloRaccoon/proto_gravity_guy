@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://cxqcma5fu8ec6" path="res://assets/controls/KEY.svg" id="4_wfs7u"]
 [ext_resource type="Texture2D" uid="uid://cdbs1ti5wy6kl" path="res://assets/controls/LARGEKEY.svg" id="5_es01l"]
 [ext_resource type="PackedScene" uid="uid://buk1v53q6nebn" path="res://scenes/components/teleporter.tscn" id="6_es01l"]
-[ext_resource type="PackedScene" uid="uid://bbw3oj5rq8prw" path="res://scenes/components/lazer.tscn" id="8_tndkc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bu1yb"]
 size = Vector2(19666, 19452)
@@ -149,41 +148,11 @@ label_settings = SubResource("LabelSettings_t1qkj")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="crouch_tuto" type="Node2D" parent="Tutorial" unique_id=1727506896]
+[node name="gioeru" type="Node2D" parent="Tutorial" unique_id=1727506896]
 position = Vector2(3370, -740)
 rotation = -1.5707964
 
-[node name="lbl_crouch" type="Label" parent="Tutorial/crouch_tuto" unique_id=1767951867]
-offset_left = 578.49994
-offset_top = 779.5
-offset_right = 750.49994
-offset_bottom = 920.5
-text = "Crouch
-"
-label_settings = SubResource("LabelSettings_0naf5")
-
-[node name="KeyDown" type="Sprite2D" parent="Tutorial/crouch_tuto" unique_id=824666822]
-position = Vector2(823.49994, 819.5)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("4_wfs7u")
-
-[node name="Label" type="Label" parent="Tutorial/crouch_tuto/KeyDown" unique_id=747099485]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -91.0
-offset_top = -91.0
-offset_right = -91.0
-offset_bottom = -91.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "S"
-label_settings = SubResource("LabelSettings_bu1yb")
-horizontal_alignment = 1
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="lbl_look" type="Label" parent="Tutorial/crouch_tuto" unique_id=1225683901]
+[node name="lbl_look" type="Label" parent="Tutorial/gioeru" unique_id=1225683901]
 offset_left = 90.0
 offset_top = -84.0
 offset_right = 262.0
@@ -192,12 +161,12 @@ text = "Look around
 "
 label_settings = SubResource("LabelSettings_0naf5")
 
-[node name="KeyLookDown" type="Sprite2D" parent="Tutorial/crouch_tuto" unique_id=1008355456]
+[node name="KeyLookDown" type="Sprite2D" parent="Tutorial/gioeru" unique_id=1008355456]
 position = Vector2(251, 171)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_wfs7u")
 
-[node name="Label" type="Label" parent="Tutorial/crouch_tuto/KeyLookDown" unique_id=1992519004]
+[node name="Label" type="Label" parent="Tutorial/gioeru/KeyLookDown" unique_id=1992519004]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -213,12 +182,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="KeyLookUp" type="Sprite2D" parent="Tutorial/crouch_tuto" unique_id=1163577699]
+[node name="KeyLookUp" type="Sprite2D" parent="Tutorial/gioeru" unique_id=1163577699]
 position = Vector2(250, 59)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_wfs7u")
 
-[node name="Label" type="Label" parent="Tutorial/crouch_tuto/KeyLookUp" unique_id=822226228]
+[node name="Label" type="Label" parent="Tutorial/gioeru/KeyLookUp" unique_id=822226228]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -234,12 +203,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="KeyLookRight" type="Sprite2D" parent="Tutorial/crouch_tuto" unique_id=1378289534]
+[node name="KeyLookRight" type="Sprite2D" parent="Tutorial/gioeru" unique_id=1378289534]
 position = Vector2(366, 173)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_wfs7u")
 
-[node name="Label" type="Label" parent="Tutorial/crouch_tuto/KeyLookRight" unique_id=1447084147]
+[node name="Label" type="Label" parent="Tutorial/gioeru/KeyLookRight" unique_id=1447084147]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -255,12 +224,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="KeyLookLeft" type="Sprite2D" parent="Tutorial/crouch_tuto" unique_id=1552579792]
+[node name="KeyLookLeft" type="Sprite2D" parent="Tutorial/gioeru" unique_id=1552579792]
 position = Vector2(130, 170.99998)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_wfs7u")
 
-[node name="Label" type="Label" parent="Tutorial/crouch_tuto/KeyLookLeft" unique_id=1184541499]
+[node name="Label" type="Label" parent="Tutorial/gioeru/KeyLookLeft" unique_id=1184541499]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -276,7 +245,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="lbl_switch2" type="Label" parent="Tutorial/crouch_tuto" unique_id=1670784032]
+[node name="lbl_switch2" type="Label" parent="Tutorial/gioeru" unique_id=1670784032]
 offset_left = 1101.0
 offset_top = 64.00008
 offset_right = 1461.0
@@ -291,7 +260,3 @@ dest_scene = "uid://cuy73oxuq3jaq"
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=830222460]
 position = Vector2(3663, -1865)
-
-[node name="Lazer" parent="." unique_id=1402571131 instance=ExtResource("8_tndkc")]
-position = Vector2(3669, -1475)
-rotation = 1.5707964

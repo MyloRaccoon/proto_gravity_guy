@@ -17,7 +17,7 @@ var last_check_point_dir
 var coin_tscn = preload("res://scenes/coin.tscn")
 var coin_switchs = []
 
-var hubTeleporter = false
+var hubTeleporter := 0
 
 var timer: float = 0.0
 var timer_runnig = true
@@ -90,11 +90,12 @@ func trans_out():
 	await trans.transition_finished
 
 func tp(position: Vector2, gravity_dir: Cardinal, scene):
+	var n_coins = get_coins().size()
 	await trans_out()
 	get_tree().change_scene_to_file(scene)
 	await changed_zone
 	load_player(position, gravity_dir)
 	await trans_in()
-	if not Global.hubTeleporter:
-		for i in range(coin_switchs.size()):
+	if Global.hubTeleporter < 4:
+		for i in range(n_coins):
 			add_coin(i+1)

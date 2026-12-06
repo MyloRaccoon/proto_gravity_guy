@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://b20o1xyvcgr50" path="res://assets/GUY/leg.png" id="4_sweqy"]
 [ext_resource type="Script" uid="uid://dxuog6hh5tdpe" path="res://scripts/leg.gd" id="5_sweqy"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tndkc"]
+size = Vector2(122, 122)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
 radius = 61.073727
 
@@ -29,9 +32,12 @@ drag_vertical_enabled = true
 script = ExtResource("2_1jxqw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=806388551]
-position = Vector2(0, 38.000004)
-scale = Vector2(1, 0.37)
+shape = SubResource("RectangleShape2D_tndkc")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1039716163]
+visible = false
 shape = SubResource("CircleShape2D_onrkg")
+disabled = true
 
 [node name="sprite" type="Node2D" parent="." unique_id=1660014881]
 

@@ -58,11 +58,6 @@ gravity_dir = 2
 [node name="GravityBlock23" parent="." unique_id=516681977 instance=ExtResource("7_ysqli")]
 position = Vector2(2970, 90)
 
-[node name="GravityZone4" parent="." unique_id=947532754 instance=ExtResource("8_frsds")]
-position = Vector2(-1890, -1350)
-scale = Vector2(3, 3)
-gravity_dir = 1
-
 [node name="GravityZone5" parent="." unique_id=401127285 instance=ExtResource("8_frsds")]
 position = Vector2(-2430, -1350)
 scale = Vector2(3, 3)
@@ -93,6 +88,14 @@ rotation = 1.5707964
 [node name="GravityBlock2" parent="." unique_id=107655834 instance=ExtResource("7_ysqli")]
 position = Vector2(-1530, -1350)
 gravity_dir = 3
+
+[node name="GravityBlock25" parent="." unique_id=627880437 instance=ExtResource("7_ysqli")]
+position = Vector2(-1890, -1530)
+gravity_dir = 1
+
+[node name="GravityBlock26" parent="." unique_id=340375198 instance=ExtResource("7_ysqli")]
+position = Vector2(-1890, -1170)
+gravity_dir = 1
 
 [node name="GravityBlock3" parent="." unique_id=1943456641 instance=ExtResource("7_ysqli")]
 position = Vector2(-1710, 630)
@@ -251,11 +254,11 @@ position = Vector2(-1800.0001, -2340)
 scale = Vector2(6, 6)
 
 [node name="GravityBlock21" parent="." unique_id=250449813 instance=ExtResource("7_ysqli")]
-position = Vector2(180, -2520)
+position = Vector2(0, -2520)
 gravity_dir = 1
 
-[node name="GravityBlock22" parent="." unique_id=1859288690 instance=ExtResource("7_ysqli")]
-position = Vector2(-180, -2520)
+[node name="GravityBlock27" parent="." unique_id=421890641 instance=ExtResource("7_ysqli")]
+position = Vector2(360, -2700)
 gravity_dir = 1
 
 [node name="Teleporter2" parent="." unique_id=364317914 instance=ExtResource("6_2r41h")]
@@ -273,22 +276,22 @@ script = ExtResource("12_pu6vg")
 shape = SubResource("RectangleShape2D_il7ns")
 
 [node name="CoinSlot" type="Sprite2D" parent="." unique_id=852689632]
-modulate = Color(0.46666667, 0.46666667, 0.46666667, 0.2784314)
+modulate = Color(0, 0.46666667, 0, 0.2784314)
 position = Vector2(-360, -720)
 texture = ExtResource("13_lo7ou")
 
 [node name="CoinSlot2" type="Sprite2D" parent="." unique_id=95903360]
-modulate = Color(0.46666667, 0.46666667, 0.46666667, 0.2784314)
+modulate = Color(0, 0.46666667, 0, 0.2784314)
 position = Vector2(360, -720)
 texture = ExtResource("13_lo7ou")
 
 [node name="CoinSlot3" type="Sprite2D" parent="." unique_id=1433011971]
-modulate = Color(0.46666667, 0.46666667, 0.46666667, 0.2784314)
+modulate = Color(0, 0.46666667, 0, 0.2784314)
 position = Vector2(-360, 0)
 texture = ExtResource("13_lo7ou")
 
 [node name="CoinSlot4" type="Sprite2D" parent="." unique_id=1155422087]
-modulate = Color(0.46666667, 0.46666667, 0.46666667, 0.2784314)
+modulate = Color(0, 0.46666667, 0, 0.2784314)
 position = Vector2(360, 0)
 texture = ExtResource("13_lo7ou")
 

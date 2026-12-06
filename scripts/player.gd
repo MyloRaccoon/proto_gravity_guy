@@ -101,7 +101,7 @@ func _process(_delta: float) -> void:
 		sprite.skew += 5
 		return
 	
-	var crouching = Input.is_action_pressed('down') and is_on_floor()
+	var crouching = Input.is_action_pressed('down') and is_on_floor() and false
 	spr_body.scale.y = 0.37 if crouching else 1.0
 	spr_body.position.y = 18.75 if crouching else -11.5
 	collision.scale.y = 0.37 if crouching else 1.0

@@ -4,5 +4,6 @@
 [ext_resource type="Script" uid="uid://c6b4vjybncsee" path="res://scripts/coin.gd" id="2_i64fm"]
 
 [node name="Coin" type="Sprite2D" unique_id=2113053240]
+modulate = Color(0, 1, 1, 1)
 texture = ExtResource("1_rwqht")
 script = ExtResource("2_i64fm")
