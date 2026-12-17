@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://y1y6l57krjxj"]
+[gd_scene format=3 uid="uid://y1y6l57krjxj"]
 
-[ext_resource type="Texture2D" uid="uid://bhooh2qey8gkp" path="res://assets/BG.png" id="1_bkp1e"]
+[ext_resource type="Texture2D" uid="uid://be3euajhejouj" path="res://assets/DECO/BG.png" id="1_bkp1e"]
 [ext_resource type="Script" uid="uid://syqm0dklqve5" path="res://scripts/background.gd" id="1_y0upk"]
 
 [node name="background" type="Parallax2D"]

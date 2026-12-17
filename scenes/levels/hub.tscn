@@ -129,7 +129,6 @@ gravity_dir = 3
 
 [node name="GravityBlock13" parent="." unique_id=964055377 instance=ExtResource("7_ysqli")]
 position = Vector2(-2070, 990)
-gravity_dir = 3
 
 [node name="GravityBlock14" parent="." unique_id=1545457414 instance=ExtResource("7_ysqli")]
 position = Vector2(-2070, 1170)
@@ -154,6 +153,7 @@ position = Vector2(-1710, 1170)
 
 [node name="GravityBlock20" parent="." unique_id=1856650808 instance=ExtResource("7_ysqli")]
 position = Vector2(-1710, 1350)
+gravity_dir = 3
 
 [node name="GravityBlock7" parent="." unique_id=385066976 instance=ExtResource("7_ysqli")]
 position = Vector2(-2430, 630)

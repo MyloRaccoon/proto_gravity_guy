@@ -6,11 +6,11 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xj0iw"]
 size = Vector2(180, 180)
 
-[node name="GravityBlock" type="StaticBody2D"]
+[node name="GravityBlock" type="StaticBody2D" unique_id=104965841]
 script = ExtResource("1_xj0iw")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=105257729]
 shape = SubResource("RectangleShape2D_xj0iw")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1892989340]
 texture = ExtResource("1_6nqja")
